@@ -13,6 +13,8 @@ A machine-learning-based network traffic classification system that identifies n
 - Model explanations based on feature contributions
 - Held-out evaluation and classification-threshold comparison
 - Automated tests for API, database, and dashboard functionality
+- Incident correlation using an explicit grouping key, analyst status and notes,
+  audit trail, and CSV export (local prototype)
 
 ## Technology Stack
 
@@ -133,8 +135,48 @@ The latest recorded full test run completed with 25 passing tests. Rerun the com
 | `GET /health` | Service health |
 | `POST /predict` | Classify a network flow |
 | `GET /predictions` | Retrieve stored prediction records |
+| `GET /incidents` | List correlated incidents; optional `status` and `limit` filters |
+| `GET /incidents/{id}` | Incident details, linked alerts and audit trail |
+| `PATCH /incidents/{id}` | Update incident status and analyst note |
+| `GET /incidents/export.csv` | Export up to 200 recent incident summaries |
 
 Prediction requests must provide the expected model feature names and numeric values. Refer to the API documentation at `/docs` for the request schema.
+
+## Incident demonstration
+
+The optional `correlation_key` field in `POST /predict` must be an explicit grouping
+attribute, such as `source:192.0.2.5`. When a predicted attack carries this key,
+the application links it to an open or investigating incident with the same key
+if its timestamp falls within the preceding 30 minutes. Resolved incidents remain
+closed; another alert starts a new incident. Benign predictions do not create
+incidents. Repeated correlation of the same stored prediction is idempotent.
+
+Submit two valid model feature payloads through `/docs`, each with a distinct
+`flow_id` and the same `correlation_key`. Use input records that the trained model
+classifies as attacks; arbitrary values may not trigger an incident. Open the
+**Incidents** page in Streamlit to review linked alerts, set a status, add a note,
+and inspect the audit trail. You can also use:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/incidents
+```
+
+The correlation key is supplied by the caller, not inferred from the 78 CIC-IDS2017
+model features. Do not equate a shared key with proof of a shared attacker. The
+database schema is extended in place at startup without removing earlier predictions.
+The demo API is bound to `127.0.0.1`; it does not provide authentication or role
+management and should not be exposed to a network. Recorded Suricata EVE events
+are **not** directly compatible with the trained classifier's feature schema.
+
+## Next validation milestones
+
+- Compare a second classifier and examine leakage using group-aware or capture-aware
+  partitions once the original dataset and trained artifact are available.
+- Measure false-positive reduction, latency, memory usage and batch throughput on
+  the actual development machine. Do not treat a synthetic test model as an
+  evaluated detector.
+- Add a validated recorded-event adapter and a dedicated evidence table before
+  claiming native security log integration.
 
 ## Disclaimer
 

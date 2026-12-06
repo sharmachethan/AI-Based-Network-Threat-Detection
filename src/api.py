@@ -7,9 +7,13 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import StreamingResponse
+import csv
+import io
 from pydantic import BaseModel, Field
 
-from src.database import get_recent_predictions, save_prediction
+from src.database import (get_recent_predictions, save_prediction, correlate_prediction,
+                          get_incident, list_incidents, update_incident, INCIDENT_STATUSES)
 
 
 # --------------------------------------------------
@@ -68,6 +72,12 @@ class HealthResponse(BaseModel):
 class PredictionRequest(BaseModel):
     flow_id: str = Field(min_length=1, max_length=100)
     features: dict[str, float]
+    correlation_key: str | None = Field(default=None, min_length=1, max_length=200)
+
+
+class IncidentUpdate(BaseModel):
+    status: str
+    note: str = Field(default="", max_length=2000)
 
 
 # --------------------------------------------------
@@ -295,6 +305,16 @@ def predict(request: PredictionRequest):
                 ),
             ) from exc
 
+        incident_id = None
+        if request.correlation_key and predicted_class == 1:
+            try:
+                incident_id = correlate_prediction(
+                    record_id, request.correlation_key, timestamp, risk_level
+                )
+            except Exception as exc:
+                raise HTTPException(status_code=500,
+                                    detail="Prediction saved, but incident correlation failed.") from exc
+
         return {
             "record_id": record_id,
             "flow_id": request.flow_id,
@@ -311,6 +331,7 @@ def predict(request: PredictionRequest):
             "timestamp": timestamp,
             "explanation": explanation,
             "saved_to_database": True,
+            "incident_id": incident_id,
         }
 
     except HTTPException:
@@ -344,3 +365,45 @@ def list_predictions(
             status_code=500,
             detail="Unable to retrieve saved predictions.",
         ) from exc
+
+
+@app.get("/incidents", tags=["Incidents"])
+def incidents(limit: int = Query(default=100, ge=1, le=200), status: str | None = None):
+    if status is not None and status not in INCIDENT_STATUSES:
+        raise HTTPException(status_code=422, detail="Invalid incident status")
+    rows = list_incidents(limit, status)
+    return {"count": len(rows), "incidents": rows}
+
+
+@app.get("/incidents/export.csv", tags=["Incidents"])
+def export_incidents():
+    """Export the latest 200 incident summaries, with spreadsheet-safe text."""
+    fields = ["id", "correlation_key", "status", "severity", "first_seen",
+              "last_seen", "alert_count", "analyst_note", "updated_at"]
+    output = io.StringIO()
+    writer = csv.DictWriter(output, fieldnames=fields)
+    writer.writeheader()
+    for row in list_incidents(200):
+        writer.writerow({key: ("'" + str(row[key]) if isinstance(row[key], str)
+                               and row[key].lstrip().startswith(("=", "+", "-", "@"))
+                               else row[key]) for key in fields})
+    return StreamingResponse(iter([output.getvalue()]), media_type="text/csv",
+                             headers={"Content-Disposition": "attachment; filename=incidents.csv"})
+
+
+@app.get("/incidents/{incident_id}", tags=["Incidents"])
+def incident_detail(incident_id: int):
+    result = get_incident(incident_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Incident not found")
+    return result
+
+
+@app.patch("/incidents/{incident_id}", tags=["Incidents"])
+def change_incident(incident_id: int, request: IncidentUpdate):
+    if request.status not in INCIDENT_STATUSES:
+        raise HTTPException(status_code=422, detail="Invalid incident status")
+    result = update_incident(incident_id, request.status, request.note)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Incident not found")
+    return result

@@ -231,3 +231,27 @@ def test_prediction_response_contains_full_explanation(monkeypatch):
     assert "summary" in result["explanation"]
     assert "method" in result["explanation"]
     assert "top_features" in result["explanation"]
+
+
+def test_incident_api_workflow(tmp_path, monkeypatch):
+    import src.database as database
+    monkeypatch.setattr(database, "DB_PATH", tmp_path / "api-incidents.db")
+    database.initialize_database()
+    prediction_id = database.save_prediction(
+        "api-flow", "attack", 1, 0.91, "high", "test-model",
+        "2026-10-19T10:00:00+00:00", "test explanation"
+    )
+    incident_id = database.correlate_prediction(
+        prediction_id, "source:192.0.2.5", "2026-10-19T10:00:00+00:00", "high"
+    )
+    listed = client.get("/incidents?status=open")
+    assert listed.status_code == 200
+    assert listed.json()["incidents"][0]["id"] == incident_id
+    changed = client.patch(f"/incidents/{incident_id}",
+                           json={"status": "investigating", "note": "Reviewing"})
+    assert changed.status_code == 200
+    assert changed.json()["audit"][0]["previous_status"] == "open"
+    assert client.get(f"/incidents/{incident_id}").json()["alerts"][0]["flow_id"] == "api-flow"
+    assert client.get("/incidents/export.csv").status_code == 200
+    assert client.patch(f"/incidents/{incident_id}", json={"status": "bogus"}).status_code == 422
+    assert client.get("/incidents/999999").status_code == 404
