@@ -1,5 +1,6 @@
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,7 +27,9 @@ from src.events import normalize_eve_alert
 # --------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent.parent
-MODEL_PATH = ROOT / "models" / "logistic_regression_baseline.joblib"
+MODEL_PATH = Path(os.environ.get(
+    "NETWORK_MODEL_PATH", ROOT / "models" / "logistic_regression_baseline.joblib"
+))
 
 CLASSIFICATION_THRESHOLD = 0.60
 MEDIUM_RISK_THRESHOLD = 0.50

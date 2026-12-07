@@ -139,7 +139,16 @@ Run the automated test suite:
 python -m pytest -v --junitxml=reports/test_results.xml
 ```
 
-The latest recorded full test run completed with 25 passing tests. Rerun the command to verify the current code.
+Tests create a disposable synthetic Logistic Regression pipeline using `tests/conftest.py`
+and point the API at it via `NETWORK_MODEL_PATH`. This checks API, storage, imports,
+dashboard, console, and benchmark wiring without distributing the large dataset or
+real saved model. Tests do **not** establish classification performance. Normal API
+runs use `models/logistic_regression_baseline.joblib` unless you explicitly set that
+environment variable. GitHub Actions runs the same synthetic-model tests on Python
+3.12 after each push or pull request; check its status on GitHub after pushing.
+
+See [demo and handover](docs/DEMO_AND_HANDOVER.md) for a guided presentation,
+measured results, limitations, and a local real-model inference benchmark.
 
 ## API Overview
 
