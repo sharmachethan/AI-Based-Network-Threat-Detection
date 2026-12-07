@@ -221,6 +221,41 @@ if error_audit and "models" in error_audit:
     st.caption("Errors are false positives for BENIGN and missed attacks "
                "for attack labels. Source labels are for evaluation only.")
 
+holdout_files = sorted(REPORTS_DIR.glob("capture_holdout_*_val_*.json"))
+if holdout_files:
+    st.subheader("Whole capture-day evaluation")
+    st.caption("These models were retrained without any source files from the "
+               "selected test day. Results can differ sharply from random-split results.")
+    chosen_file = st.selectbox("Capture holdout report", holdout_files,
+                               format_func=lambda value: value.name)
+    capture_result = load_json_report(chosen_file)
+    if capture_result and "test" in capture_result:
+        st.write(f"**Training rows:** {capture_result['training_rows']:,} · "
+                 f"**Validation day:** {capture_result['validation_day']} · "
+                 f"**Held-out test day:** {capture_result['test_day']} "
+                 f"({capture_result['test_rows']:,} rows)")
+        holdout_rows = []
+        for name, values in capture_result["test"].items():
+            summary = values["summary"]
+            holdout_rows.append({"Model": name, "Threshold": summary["threshold"],
+                "Attack recall": summary["attack_recall"],
+                "Attack precision": summary["attack_precision"],
+                "False positives": summary["false_positives"],
+                "Missed attacks": summary["false_negatives"],
+                "ROC-AUC": summary["roc_auc"]})
+        st.dataframe(pd.DataFrame(holdout_rows), hide_index=True,
+                     use_container_width=True)
+        family_model = st.selectbox("Capture-day family breakdown",
+                                    list(capture_result["test"]),
+                                    key="capture_family_model")
+        family_values = capture_result["test"][family_model]["source_labels"]
+        st.dataframe(pd.DataFrame([
+            {"Source label": label, **values}
+            for label, values in family_values.items()
+        ]), hide_index=True, use_container_width=True)
+        st.caption("The test-day models are evaluation-only. The running API "
+                   "still uses the original baseline artifact.")
+
 
 # --------------------------------------------------
 # Threshold comparison on validation data

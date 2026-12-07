@@ -1,0 +1,3 @@
+{"timestamp":"2026-10-19T10:00:00+00:00","event_type":"alert","flow_id":10001,"src_ip":"192.0.2.5","dest_ip":"198.51.100.2","proto":"TCP","alert":{"signature_id":900001,"signature":"Example suspicious connection","severity":2}}
+{"timestamp":"2026-10-19T10:05:00+00:00","event_type":"flow","flow_id":10001,"src_ip":"192.0.2.5","dest_ip":"198.51.100.2","proto":"TCP"}
+{"timestamp":"2026-10-19T10:09:00+00:00","event_type":"alert","flow_id":10002,"src_ip":"192.0.2.5","dest_ip":"198.51.100.3","proto":"TCP","alert":{"signature_id":900002,"signature":"Example repeated suspicious connection","severity":1}}

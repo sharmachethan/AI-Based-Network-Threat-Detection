@@ -47,6 +47,14 @@ else:
                     except (ValueError, TypeError):
                         st.write(alert["explanation"] or "No explanation")
 
+        st.write("**Recorded security alerts**")
+        if incident.get("security_events"):
+            st.dataframe(pd.DataFrame(incident["security_events"])[
+                ["event_at", "src_ip", "dest_ip", "protocol", "signature",
+                 "severity"]], use_container_width=True, hide_index=True)
+        else:
+            st.caption("No recorded Suricata alerts linked to this incident.")
+
         with st.form(f"incident-update-{selected_id}"):
             status = st.selectbox("Set status", ["open", "investigating", "resolved",
                                                  "false_positive"],

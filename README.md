@@ -16,6 +16,9 @@ A machine-learning-based network traffic classification system that identifies n
 - Incident correlation using an explicit grouping key, analyst status and notes,
   audit trail, and CSV export (local prototype)
 - Bounded CSV batch prediction with per-row results and a dashboard import page
+- Recorded Suricata EVE alert import with duplicate handling and incident links
+- Responsive, same-origin analyst console with incident queue, evidence review,
+  batch uploads and measured evaluation summaries
 
 ## Technology Stack
 
@@ -82,6 +85,7 @@ API documentation:
 
 - Swagger UI: http://127.0.0.1:8000/docs
 - Health check: http://127.0.0.1:8000/health
+- Analyst console: http://127.0.0.1:8000/console/
 
 Start the Streamlit dashboard in a second terminal:
 
@@ -92,6 +96,15 @@ python -m streamlit run src/dashboard.py
 Open the local URL printed by Streamlit, normally http://localhost:8501.
 
 The dashboard includes a separate **Model Evaluation** page.
+
+The **Analyst console** is a separate responsive browser interface served by
+FastAPI at `/console/`. It displays the most recent 200 predictions, recorded
+alerts and incidents, supports analyst status/notes, local CSV and EVE imports,
+and shows saved random-split versus capture-day evaluation reports. Open it on
+the same computer, including a phone-sized browser window for demonstrations.
+It requires the running backend and is not a standalone Android application.
+The local API has no authentication; do not expose it to a public network just
+to access the console from a physical phone.
 
 ## Model Evaluation
 
@@ -141,6 +154,8 @@ The latest recorded full test run completed with 25 passing tests. Rerun the com
 | `GET /incidents/{id}` | Incident details, linked alerts and audit trail |
 | `PATCH /incidents/{id}` | Update incident status and analyst note |
 | `GET /incidents/export.csv` | Export up to 200 recent incident summaries |
+| `POST /events/ingest` | Import a small recorded Suricata EVE JSON-lines excerpt |
+| `GET /events` | List normalized recorded alert metadata |
 
 Prediction requests must provide the expected model feature names and numeric values. Refer to the API documentation at `/docs` for the request schema.
 
@@ -203,6 +218,33 @@ The demo API is bound to `127.0.0.1`; it does not provide authentication or role
 management and should not be exposed to a network. Recorded Suricata EVE events
 are **not** directly compatible with the trained classifier's feature schema.
 
+## Recorded Suricata alert demonstration
+
+Start the local API and dashboard, then open the **Recorded security alerts**
+page in Streamlit and upload `examples/suricata_eve_demo.jsonl`. Its two
+invented example alerts share a documentation-only source IP and are grouped
+into one incident; the intervening `flow` event is skipped. Open the
+**Incidents** page to review the normalized signatures, source/destination IPs,
+status and audit trail. Re-importing the same file reports duplicates instead
+of adding duplicate alerts. This is recorded log ingestion, **not** live packet
+capture or a second input schema for the ML classifier.
+
+For a real, locally recorded Suricata EVE log, select a small excerpt of at most
+2 MiB and 2,000 JSON lines. The endpoint accepts `application/x-ndjson` and
+processes only `event_type: "alert"` lines with timezone-aware timestamps,
+valid IP addresses, and an `alert` object containing signature and severity.
+Non-alert lines are skipped. The database stores normalized metadata only,
+deduplicates replays and correlates alerts by source IP within 30 minutes.
+Signature severity 1 or 2 maps to high incident severity; 3 or 4 to medium.
+This mapping is an application rule, not a calibrated ML probability.
+
+```powershell
+curl.exe -X POST -H "Content-Type: application/x-ndjson" --data-binary "@examples/suricata_eve_demo.jsonl" http://127.0.0.1:8000/events/ingest
+```
+
+Only use this local prototype on the loopback interface: user authentication,
+role permissions, retention and network deployment controls have not been built.
+
 ## Next validation milestones
 
 - Run the second-model comparison below on the original local dataset and inspect
@@ -260,6 +302,50 @@ same capture or attack run can share context without identical feature vectors.
 The hash comparison has a tiny collision risk. For a stronger generalization test,
 collect source-file provenance and train afresh with whole capture groups held
 out; the existing saved model was trained using a random split.
+
+### Whole capture-day holdout
+
+With the eight original source CSVs in
+`MachineLearningCSV/MachineLearningCVE`, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluate_capture_holdout --test-day Friday --validation-day Wednesday
+```
+
+This evaluation *retrains* both Logistic Regression and Histogram Gradient
+Boosting using capped uniform samples from every capture file outside Friday
+and Wednesday. It selects each model's threshold from the **observed** scores
+on a sampled Wednesday capture (the highest cutoff retaining at least 80%
+validation attack recall, even when the cutoff is below 0.01) and
+tests on **all labelled Friday source rows**. All Friday capture files are held
+out, including DDoS, PortScan, and Bot traffic. It does not use the saved fitted
+API model, change the API, delete data, or overwrite existing reports. The
+output is `reports/capture_holdout_friday_val_wednesday.json`. Open the Model
+Evaluation page to see its comparison and source-label breakdown.
+
+The training sample is capped at 15,000 rows per source CSV; validation is capped
+at 12,000 per CSV; held-out test files are scored in full. This is a different,
+more demanding evaluation protocol from the saved random-split report, so do
+not compare the numbers as if the training conditions were identical. It measures
+transfer to a different capture day **within CIC-IDS2017**; it cannot establish
+performance on live traffic or other organizations. A separate experiment with
+another test day can be run by changing `--test-day` (choose a distinct
+validation day with both benign and attack records).
+
+If the uniform training sample contains very few attacks, run a separate
+attack-enriched training experiment:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluate_capture_holdout --test-day Friday --validation-day Wednesday --balanced-train
+```
+
+This retains up to half of each training source file's sample quota for attack
+rows when available, filling unused quota with the other class. The exact
+sample counts and class mix are recorded in the new, separately named report
+`reports/capture_holdout_friday_val_wednesday_balanced.json`. Wednesday
+validation and Friday test captures retain their original class frequencies.
+This experiment checks whether a sparse attack training sample contributed to
+the earlier failure; it cannot make unseen attack families appear in training.
 
 ## Disclaimer
 

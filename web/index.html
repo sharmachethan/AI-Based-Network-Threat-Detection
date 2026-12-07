@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Threat Desk · Network analysis</title>
+  <link rel="stylesheet" href="/console/style.css">
+  <script src="/console/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Primary navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><span><strong>THREAT DESK</strong><small>NETWORK ANALYSIS</small></span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="nav">
+        <button class="nav-item selected" data-view="overview" aria-current="page"><span>▦</span> Overview</button>
+        <button class="nav-item" data-view="incidents"><span>◎</span> Incidents</button>
+        <button class="nav-item" data-view="import"><span>⇧</span> Data import</button>
+        <button class="nav-item" data-view="evaluation"><span>◫</span> Evaluation</button>
+      </nav>
+      <div class="rail-footer"><span class="pulse"></span><span>Local research workspace</span><small>Decision support · analyst review required</small></div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar"><div><span class="eyebrow">NETWORK OPERATIONS / ANALYST CONSOLE</span><h1 id="page-title">Overview</h1></div><div class="top-actions"><span id="connection" class="connection">Checking API</span><button id="refresh" class="button secondary">↻ Refresh</button></div></header>
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+      <section class="view active" id="view-overview">
+        <div class="intro"><div><span class="eyebrow accent">INCIDENT WORKSPACE</span><h2>Clarity for every alert.</h2><p>Review flow predictions and recorded security alerts together, then document the analyst decision.</p></div><div class="intro-badge"><span>LOCAL</span><strong>01</strong><small>Analysis console</small></div></div>
+        <div class="stat-grid"><div class="stat"><span>OPEN INCIDENTS</span><strong id="stat-open">—</strong><small>Awaiting review</small></div><div class="stat"><span>HIGH SEVERITY</span><strong id="stat-high">—</strong><small>Of recent incidents</small></div><div class="stat"><span>RECORDED ALERTS</span><strong id="stat-events">—</strong><small>Most recent 200</small></div><div class="stat"><span>MODEL PREDICTIONS</span><strong id="stat-predictions">—</strong><small>Most recent 200</small></div></div>
+        <div class="section-head"><div><span class="eyebrow">LATEST ACTIVITY</span><h2>Incident queue</h2></div><button class="text-button" data-go="incidents">View all incidents →</button></div>
+        <div id="overview-incidents" class="cards"></div>
+        <div class="notice"><strong>Evaluation boundary</strong><p>Random-split test metrics are not proof of unseen-day detection. The Friday capture holdout is reported separately under Evaluation.</p></div>
+      </section>
+
+      <section class="view" id="view-incidents">
+        <div class="section-head"><div><span class="eyebrow">INVESTIGATION</span><h2>Correlated incidents</h2></div><a class="button secondary" href="/incidents/export.csv" download>↓ Export CSV</a></div>
+        <div class="toolbar"><label for="status-filter">Status</label><select id="status-filter"><option value="">All statuses</option><option value="open">Open</option><option value="investigating">Investigating</option><option value="resolved">Resolved</option><option value="false_positive">False positive</option></select><span id="incident-count" class="muted"></span></div>
+        <div class="workspace"><div id="incident-list" class="incident-list"></div><div id="incident-detail" class="detail"><div class="empty">Select an incident to see its evidence and audit history.</div></div></div>
+      </section>
+
+      <section class="view" id="view-import">
+        <div class="section-head"><div><span class="eyebrow">DATA SOURCES</span><h2>Bring evidence together</h2></div></div>
+        <div class="import-grid"><form id="csv-form" class="import-card"><span class="source-icon">▤</span><h3>Network flow CSV</h3><p>Classify extracted flow features with the saved model. This input needs every expected feature column.</p><label class="file-label">Choose CSV<input id="csv-file" type="file" accept=".csv,text/csv" required></label><small>Up to 1,000 rows · 2 MiB</small><button class="button primary" type="submit">Analyze flows →</button></form>
+          <form id="eve-form" class="import-card"><span class="source-icon">⌁</span><h3>Recorded EVE alerts</h3><p>Import a Suricata JSON-lines excerpt. Signature alerts become separate incident evidence.</p><label class="file-label">Choose eve.json excerpt<input id="eve-file" type="file" accept=".json,.jsonl,.ndjson" required></label><small>Up to 2,000 lines · 2 MiB</small><button class="button primary" type="submit">Import alerts →</button></form></div>
+        <div id="import-result" class="result" hidden></div>
+        <div class="notice"><strong>Use recorded, trusted files</strong><p>Raw packets and EVE records are not compatible with the CIC flow model. Imports run locally and create history in the SQLite database.</p></div>
+      </section>
+
+      <section class="view" id="view-evaluation">
+        <div class="section-head"><div><span class="eyebrow">MEASURED EVIDENCE</span><h2>Model evaluation</h2></div></div>
+        <div class="notice warning"><strong>Read the protocol before the score</strong><p>The random split shares dataset capture context across partitions. Capture-day holdout models are retrained, so their scores represent a different and harder experiment.</p></div>
+        <div id="evaluation-content"></div>
+      </section>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button data-view="overview">▦<small>Overview</small></button><button data-view="incidents">◎<small>Incidents</small></button><button data-view="import">⇧<small>Import</small></button><button data-view="evaluation">◫<small>Results</small></button></nav>
+</body>
+</html>

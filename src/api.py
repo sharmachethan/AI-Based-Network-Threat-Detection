@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 import csv
@@ -15,7 +16,9 @@ import io
 from pydantic import BaseModel, Field
 
 from src.database import (get_recent_predictions, save_prediction, correlate_prediction,
-                          get_incident, list_incidents, update_incident, INCIDENT_STATUSES)
+                          get_incident, list_incidents, update_incident, INCIDENT_STATUSES,
+                          save_security_event, get_recent_security_events)
+from src.events import normalize_eve_alert
 
 
 # --------------------------------------------------
@@ -31,6 +34,7 @@ HIGH_RISK_THRESHOLD = 0.80
 EXPLANATION_FEATURE_COUNT = 5
 MAX_BATCH_BYTES = 2 * 1024 * 1024
 MAX_BATCH_ROWS = 1000
+MAX_EVE_LINES = 2000
 
 
 # --------------------------------------------------
@@ -444,6 +448,61 @@ async def predict_csv_batch(request: Request):
             "failed": sum("error" in row for row in results), "results": results}
 
 
+@app.post("/events/ingest", tags=["Security events"])
+async def ingest_recorded_eve(request: Request):
+    """Import a bounded recorded Suricata EVE JSON-lines excerpt.
+
+    Non-alert EVE records are skipped. No EVE value is passed to the ML model.
+    """
+    content_type = request.headers.get("content-type", "").split(";", 1)[0].lower()
+    if content_type not in {"application/x-ndjson", "application/jsonl"}:
+        raise HTTPException(status_code=415, detail="Send raw application/x-ndjson")
+    chunks = []
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_BATCH_BYTES:
+            raise HTTPException(status_code=413, detail="EVE excerpt exceeds 2 MiB")
+        chunks.append(chunk)
+    try:
+        lines = b"".join(chunks).decode("utf-8-sig").splitlines()
+    except UnicodeDecodeError as exc:
+        raise HTTPException(status_code=422, detail="EVE excerpt must be UTF-8") from exc
+    if not lines or len(lines) > MAX_EVE_LINES:
+        raise HTTPException(status_code=413 if lines else 422,
+                            detail="Send 1 to 2000 EVE JSON lines")
+    results = []
+    counts = {"saved": 0, "duplicates": 0, "skipped": 0, "failed": 0}
+    for line_number, line in enumerate(lines, start=1):
+        if not line.strip():
+            counts["skipped"] += 1
+            continue
+        try:
+            raw = json.loads(line)
+            if not isinstance(raw, dict):
+                raise ValueError("Each line must be a JSON object")
+            if raw.get("event_type") != "alert":
+                counts["skipped"] += 1
+                continue
+            event = normalize_eve_alert(raw)
+            result = await run_in_threadpool(save_security_event, event)
+            outcome = "duplicate" if result["duplicate"] else "saved"
+            counts["duplicates" if result["duplicate"] else "saved"] += 1
+            results.append({"line": line_number, "outcome": outcome,
+                            "event_id": result["event_id"],
+                            "incident_id": result["incident_id"]})
+        except (ValueError, json.JSONDecodeError) as exc:
+            counts["failed"] += 1
+            results.append({"line": line_number, "error": str(exc)})
+    return {"lines": len(lines), **counts, "results": results}
+
+
+@app.get("/events", tags=["Security events"])
+def list_recorded_events(limit: int = Query(default=100, ge=1, le=200)):
+    rows = get_recent_security_events(limit)
+    return {"count": len(rows), "events": rows}
+
+
 @app.get("/incidents", tags=["Incidents"])
 def incidents(limit: int = Query(default=100, ge=1, le=200), status: str | None = None):
     if status is not None and status not in INCIDENT_STATUSES:
@@ -484,3 +543,41 @@ def change_incident(incident_id: int, request: IncidentUpdate):
     if result is None:
         raise HTTPException(status_code=404, detail="Incident not found")
     return result
+
+
+@app.get("/evaluation/summary", tags=["Evaluation"])
+def evaluation_summary():
+    """Expose saved, bounded summary metrics for the local analyst console."""
+    report_dir = ROOT / "reports"
+    filenames = ["model_comparison.json", "error_audit.json",
+                 "capture_holdout_friday_val_wednesday.json",
+                 "capture_holdout_friday_val_wednesday_balanced.json"]
+    result = {}
+    for filename in filenames:
+        path = report_dir / filename
+        if path.exists():
+            try:
+                report = json.loads(path.read_text(encoding="utf-8"))
+                if filename == "model_comparison.json":
+                    result["random_split"] = report.get("test", {})
+                elif filename == "error_audit.json":
+                    result["exact_feature_overlap"] = {
+                        "rows": report.get("exact_feature_overlap_rows"),
+                        "total": report.get("test_records"),
+                    }
+                else:
+                    result[filename] = {
+                        "test_day": report.get("test_day"),
+                        "training_sampling": report.get("training_sampling"),
+                        "training_class_counts": report.get("class_counts", {}).get("train"),
+                        "test": {name: values.get("summary", {}) for name, values
+                                 in report.get("test", {}).items()},
+                    }
+            except (OSError, ValueError, TypeError):
+                continue
+    return {"reports": result, "note": "Research evaluation; not a live deployment "
+            "or evidence of reliable detection on unseen networks."}
+
+
+# Same-origin local console; mount after all API routes.
+app.mount("/console", StaticFiles(directory=ROOT / "web", html=True), name="console")
