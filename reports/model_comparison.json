@@ -1,0 +1,103 @@
+{
+  "created_at_utc": "2026-12-07T08:21:06.261570+00:00",
+  "evaluation": "shared held-out random test split; NOT group-aware or unseen-family",
+  "limitations": [
+    "Related flow and capture contexts may span random partitions.",
+    "Neither score calibration nor live traffic performance is established.",
+    "A threshold selected on validation may not satisfy its recall target on test."
+  ],
+  "training_rows": 80000,
+  "features": 78,
+  "sklearn_version": "1.9.1",
+  "alternative_fit_seconds": 5.196598099999392,
+  "threshold_selection_policy": "Fewest validation false positives with recall >= baseline recall",
+  "alternative_validation_candidate": {
+    "threshold": 0.97,
+    "records": 50000,
+    "true_negatives": 40252,
+    "false_positives": 22,
+    "false_negatives": 528,
+    "true_positives": 9198,
+    "accuracy": 0.989,
+    "attack_precision": 0.9976138828633405,
+    "attack_recall": 0.945712523133868,
+    "attack_f1": 0.9709701256201837,
+    "macro_f1": 0.9820922629482713,
+    "false_positive_rate": 0.0005462581317971893,
+    "roc_auc": 0.999888738952896,
+    "prediction_seconds": null,
+    "mean_prediction_ms_per_row": null
+  },
+  "validation": {
+    "logistic_regression": {
+      "threshold": 0.6,
+      "records": 50000,
+      "true_negatives": 36909,
+      "false_positives": 3365,
+      "false_negatives": 642,
+      "true_positives": 9084,
+      "accuracy": 0.91986,
+      "attack_precision": 0.729697164430878,
+      "attack_recall": 0.9339913633559531,
+      "attack_f1": 0.8193010146561444,
+      "macro_f1": 0.8839068516904236,
+      "false_positive_rate": 0.08355266424988826,
+      "roc_auc": 0.9761792974039817,
+      "prediction_seconds": 1.114992999990136,
+      "mean_prediction_ms_per_row": 0.022299859999802718
+    },
+    "hist_gradient_boosting": {
+      "threshold": 0.97,
+      "records": 50000,
+      "true_negatives": 40252,
+      "false_positives": 22,
+      "false_negatives": 528,
+      "true_positives": 9198,
+      "accuracy": 0.989,
+      "attack_precision": 0.9976138828633405,
+      "attack_recall": 0.945712523133868,
+      "attack_f1": 0.9709701256201837,
+      "macro_f1": 0.9820922629482713,
+      "false_positive_rate": 0.0005462581317971893,
+      "roc_auc": 0.999888738952896,
+      "prediction_seconds": 1.7467415999999503,
+      "mean_prediction_ms_per_row": 0.03493483199999901
+    }
+  },
+  "test": {
+    "logistic_regression": {
+      "threshold": 0.6,
+      "records": 566149,
+      "true_negatives": 416137,
+      "false_positives": 38483,
+      "false_negatives": 7056,
+      "true_positives": 104473,
+      "accuracy": 0.9195635777860599,
+      "attack_precision": 0.7308052827443409,
+      "attack_recall": 0.9367339436379776,
+      "attack_f1": 0.8210542861072362,
+      "macro_f1": 0.8845882471839966,
+      "false_positive_rate": 0.08464871761031191,
+      "roc_auc": 0.9761297043822934,
+      "prediction_seconds": 1.4124308000118617,
+      "mean_prediction_ms_per_row": 0.0024948040180444754
+    },
+    "hist_gradient_boosting": {
+      "threshold": 0.97,
+      "records": 566149,
+      "true_negatives": 454428,
+      "false_positives": 192,
+      "false_negatives": 5697,
+      "true_positives": 105832,
+      "accuracy": 0.9895981446580318,
+      "attack_precision": 0.9981890892628085,
+      "attack_recall": 0.9489191152077038,
+      "attack_f1": 0.9729307341199616,
+      "macro_f1": 0.9832464371942805,
+      "false_positive_rate": 0.00042233073775900753,
+      "roc_auc": 0.9998884203406855,
+      "prediction_seconds": 1.808210399987729,
+      "mean_prediction_ms_per_row": 0.0031938772301774426
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "created_at_utc": "2026-12-07T10:22:55.270027+00:00",
+  "evaluation": "random-split error audit; not unseen-family validation",
+  "test_records": 566149,
+  "exact_feature_overlap_rows": 24104,
+  "exact_feature_overlap_fraction": 0.04257536443586406,
+  "training_fit_rows": 80000,
+  "limitations": [
+    "Overlap uses hashes of parsed numeric feature vectors only; hash collisions are possible.",
+    "Nonmatching features may still share the same capture day, host or attack context.",
+    "Family labels are source labels used only for reporting, never inference."
+  ],
+  "models": {
+    "logistic_regression": {
+      "exact_feature_overlap": {
+        "threshold": 0.6,
+        "records": 24104,
+        "true_negatives": 7909,
+        "false_positives": 3185,
+        "false_negatives": 721,
+        "true_positives": 12289,
+        "accuracy": 0.8379522071025556,
+        "attack_precision": 0.7941708672612123,
+        "attack_recall": 0.9445810914681014,
+        "attack_f1": 0.8628703833731217,
+        "macro_f1": 0.8324187649982624,
+        "false_positive_rate": 0.28709212186767624,
+        "roc_auc": 0.8744224603198687,
+        "prediction_seconds": null,
+        "mean_prediction_ms_per_row": null
+      },
+      "no_exact_feature_overlap": {
+        "threshold": 0.6,
+        "records": 542045,
+        "true_negatives": 408228,
+        "false_positives": 35298,
+        "false_negatives": 6335,
+        "true_positives": 92184,
+        "accuracy": 0.9231927238513408,
+        "attack_precision": 0.7231138513672518,
+        "attack_recall": 0.9356976826804981,
+        "attack_f1": 0.815784000955748,
+        "macro_f1": 0.8836328618570549,
+        "false_positive_rate": 0.07958496232464388,
+        "roc_auc": 0.9798505423773619,
+        "prediction_seconds": null,
+        "mean_prediction_ms_per_row": null
+      },
+      "families": {
+        "BENIGN": {
+          "records": 454620,
+          "errors": 38483,
+          "error_rate": 0.08464871761031191,
+          "appeared_in_training_fit": true
+        },
+        "Bot": {
+          "records": 392,
+          "errors": 284,
+          "error_rate": 0.7244897959183674,
+          "appeared_in_training_fit": true
+        },
+        "DDoS": {
+          "records": 25741,
+          "errors": 13,
+          "error_rate": 0.0005050308845810186,
+          "appeared_in_training_fit": true
+        },
+        "DoS GoldenEye": {
+          "records": 2081,
+          "errors": 291,
+          "error_rate": 0.13983661701105238,
+          "appeared_in_training_fit": true
+        },
+        "DoS Hulk": {
+          "records": 46076,
+          "errors": 1679,
+          "error_rate": 0.03643979512110426,
+          "appeared_in_training_fit": true
+        },
+        "DoS Slowhttptest": {
+          "records": 1080,
+          "errors": 133,
+          "error_rate": 0.12314814814814815,
+          "appeared_in_training_fit": true
+        },
+        "DoS slowloris": {
+          "records": 1146,
+          "errors": 190,
+          "error_rate": 0.16579406631762653,
+          "appeared_in_training_fit": true
+        },
+        "FTP-Patator": {
+          "records": 1598,
+          "errors": 812,
+          "error_rate": 0.5081351689612015,
+          "appeared_in_training_fit": true
+        },
+        "Heartbleed": {
+          "records": 2,
+          "errors": 0,
+          "error_rate": 0.0,
+          "appeared_in_training_fit": false
+        },
+        "Infiltration": {
+          "records": 9,
+          "errors": 3,
+          "error_rate": 0.3333333333333333,
+          "appeared_in_training_fit": true
+        },
+        "PortScan": {
+          "records": 31781,
+          "errors": 2039,
+          "error_rate": 0.06415783015008968,
+          "appeared_in_training_fit": true
+        },
+        "SSH-Patator": {
+          "records": 1190,
+          "errors": 1183,
+          "error_rate": 0.9941176470588236,
+          "appeared_in_training_fit": true
+        },
+        "Web Attack \ufffd Brute Force": {
+          "records": 308,
+          "errors": 308,
+          "error_rate": 1.0,
+          "appeared_in_training_fit": true
+        },
+        "Web Attack \ufffd Sql Injection": {
+          "records": 4,
+          "errors": 3,
+          "error_rate": 0.75,
+          "appeared_in_training_fit": true
+        },
+        "Web Attack \ufffd XSS": {
+          "records": 121,
+          "errors": 118,
+          "error_rate": 0.9752066115702479,
+          "appeared_in_training_fit": true
+        }
+      }
+    },
+    "hist_gradient_boosting": {
+      "exact_feature_overlap": {
+        "threshold": 0.97,
+        "records": 24104,
+        "true_negatives": 11087,
+        "false_positives": 7,
+        "false_negatives": 1276,
+        "true_positives": 11734,
+        "accuracy": 0.9467723199468968,
+        "attack_precision": 0.9994037986542884,
+        "attack_recall": 0.9019215987701767,
+        "attack_f1": 0.9481637105571492,
+        "macro_f1": 0.9467339420756927,
+        "false_positive_rate": 0.0006309716964124752,
+        "roc_auc": 0.9998649753826119,
+        "prediction_seconds": null,
+        "mean_prediction_ms_per_row": null
+      },
+      "no_exact_feature_overlap": {
+        "threshold": 0.97,
+        "records": 542045,
+        "true_negatives": 443341,
+        "false_positives": 185,
+        "false_negatives": 4421,
+        "true_positives": 94098,
+        "accuracy": 0.9915025505262478,
+        "attack_precision": 0.9980378223009451,
+        "attack_recall": 0.9551254072818441,
+        "attack_f1": 0.9761102063256605,
+        "macro_f1": 0.9854712021117671,
+        "false_positive_rate": 0.00041711196186920273,
+        "roc_auc": 0.9998866764076468,
+        "prediction_seconds": null,
+        "mean_prediction_ms_per_row": null
+      },
+      "families": {
+        "BENIGN": {
+          "records": 454620,
+          "errors": 192,
+          "error_rate": 0.00042233073775900753,
+          "appeared_in_training_fit": true
+        },
+        "Bot": {
+          "records": 392,
+          "errors": 392,
+          "error_rate": 1.0,
+          "appeared_in_training_fit": true
+        },
+        "DDoS": {
+          "records": 25741,
+          "errors": 87,
+          "error_rate": 0.003379822073734509,
+          "appeared_in_training_fit": true
+        },
+        "DoS GoldenEye": {
+          "records": 2081,
+          "errors": 265,
+          "error_rate": 0.1273426237385872,
+          "appeared_in_training_fit": true
+        },
+        "DoS Hulk": {
+          "records": 46076,
+          "errors": 1989,
+          "error_rate": 0.04316780970570362,
+          "appeared_in_training_fit": true
+        },
+        "DoS Slowhttptest": {
+          "records": 1080,
+          "errors": 798,
+          "error_rate": 0.7388888888888889,
+          "appeared_in_training_fit": true
+        },
+        "DoS slowloris": {
+          "records": 1146,
+          "errors": 549,
+          "error_rate": 0.4790575916230366,
+          "appeared_in_training_fit": true
+        },
+        "FTP-Patator": {
+          "records": 1598,
+          "errors": 15,
+          "error_rate": 0.009386733416770964,
+          "appeared_in_training_fit": true
+        },
+        "Heartbleed": {
+          "records": 2,
+          "errors": 2,
+          "error_rate": 1.0,
+          "appeared_in_training_fit": false
+        },
+        "Infiltration": {
+          "records": 9,
+          "errors": 9,
+          "error_rate": 1.0,
+          "appeared_in_training_fit": true
+        },
+        "PortScan": {
+          "records": 31781,
+          "errors": 562,
+          "error_rate": 0.017683521600956546,
+          "appeared_in_training_fit": true
+        },
+        "SSH-Patator": {
+          "records": 1190,
+          "errors": 596,
+          "error_rate": 0.5008403361344538,
+          "appeared_in_training_fit": true
+        },
+        "Web Attack \ufffd Brute Force": {
+          "records": 308,
+          "errors": 308,
+          "error_rate": 1.0,
+          "appeared_in_training_fit": true
+        },
+        "Web Attack \ufffd Sql Injection": {
+          "records": 4,
+          "errors": 4,
+          "error_rate": 1.0,
+          "appeared_in_training_fit": true
+        },
+        "Web Attack \ufffd XSS": {
+          "records": 121,
+          "errors": 121,
+          "error_rate": 1.0,
+          "appeared_in_training_fit": true
+        }
+      }
+    }
+  }
+}

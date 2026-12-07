@@ -12,6 +12,8 @@ REPORTS_DIR = ROOT / "reports"
 TEST_REPORT = REPORTS_DIR / "final_test_evaluation.json"
 THRESHOLD_REPORT = REPORTS_DIR / "threshold_060_test_evaluation.json"
 COMPARISON_REPORT = REPORTS_DIR / "threshold_comparison.json"
+MODEL_COMPARISON_REPORT = REPORTS_DIR / "model_comparison.json"
+ERROR_AUDIT_REPORT = REPORTS_DIR / "error_audit.json"
 
 
 st.set_page_config(
@@ -171,6 +173,53 @@ st.caption(
     "False positives are benign flows classified as attacks. "
     "False negatives are attack flows classified as benign."
 )
+
+
+# Show the newer comparison only after it has actually run on local data.
+model_comparison = load_json_report(MODEL_COMPARISON_REPORT)
+if model_comparison and "test" in model_comparison:
+    st.subheader("Baseline versus tree model")
+    st.caption("Shared held-out random test set. The tree threshold was selected "
+               "on a separate validation subset; these results do not establish "
+               "generalization to unseen capture days or attack families.")
+    columns = ["threshold", "attack_precision", "attack_recall", "attack_f1",
+               "macro_f1", "false_positives", "false_negatives",
+               "false_positive_rate", "roc_auc"]
+    records = []
+    for name, values in model_comparison["test"].items():
+        records.append({"Model": name, **{key: values.get(key) for key in columns}})
+    st.dataframe(pd.DataFrame(records).set_index("Model"), use_container_width=True)
+    st.caption("The API still serves the Logistic Regression baseline. Review the "
+               "actual test trade-off before considering a model change.")
+
+error_audit = load_json_report(ERROR_AUDIT_REPORT)
+if error_audit and "models" in error_audit:
+    st.subheader("Error audit")
+    st.metric("Test rows exactly matching training feature vectors",
+              f"{error_audit['exact_feature_overlap_rows']:,} / "
+              f"{error_audit['test_records']:,}")
+    st.caption("Exact numeric feature overlap is a limited leakage signal. "
+               "Other test rows can still share capture context with training.")
+    model_name = st.selectbox("Model for error breakdown",
+                              list(error_audit["models"]))
+    breakdown = error_audit["models"][model_name]
+    by_group = []
+    for group in ("exact_feature_overlap", "no_exact_feature_overlap"):
+        entry = breakdown.get(group)
+        if entry:
+            by_group.append({"Group": group, "Rows": entry["records"],
+                             "Attack recall": entry["attack_recall"],
+                             "False positives": entry["false_positives"],
+                             "False negatives": entry["false_negatives"]})
+    if by_group:
+        st.dataframe(pd.DataFrame(by_group), use_container_width=True,
+                     hide_index=True)
+    family_rows = [{"Source label": label, **values}
+                   for label, values in breakdown["families"].items()]
+    st.dataframe(pd.DataFrame(family_rows), use_container_width=True,
+                 hide_index=True)
+    st.caption("Errors are false positives for BENIGN and missed attacks "
+               "for attack labels. Source labels are for evaluation only.")
 
 
 # --------------------------------------------------

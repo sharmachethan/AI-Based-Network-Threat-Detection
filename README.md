@@ -205,13 +205,61 @@ are **not** directly compatible with the trained classifier's feature schema.
 
 ## Next validation milestones
 
-- Compare a second classifier and examine leakage using group-aware or capture-aware
-  partitions once the original dataset and trained artifact are available.
+- Run the second-model comparison below on the original local dataset and inspect
+  its false-positive and missed-attack trade-off.
+- Rebuild evaluation using capture-aware partitions after reliable source-file
+  provenance is available. The current comparison remains a random-split study.
 - Measure false-positive reduction, latency, memory usage and batch throughput on
   the actual development machine. Do not treat a synthetic test model as an
   evaluated detector.
 - Add a validated recorded-event adapter and a dedicated evidence table before
   claiming native security log integration.
+
+### Compare the baseline with a tree model
+
+The comparison runner requires the original `data/binary_network_flows.csv`,
+`data/training_sample.csv`, the three index files (`sample_indices.npy`,
+`threshold_validation_indices.npy`, `test_indices.npy`), and the original saved
+Logistic Regression model. It first checks that the index sets are disjoint.
+It trains a Histogram Gradient Boosting model on the same 80% of the 100,000-row
+sample used to fit the baseline, selects its decision threshold **only** on the
+separate 50,000-row validation set, and scores both models on the identical held-out
+random test split. It reports precision, recall, F1, ROC-AUC, false positive rate,
+false positives, and false negatives. Scoring reads the large CSV in chunks.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.compare_models
+```
+
+The actual results are written to `reports/model_comparison.json` and displayed
+on the dashboard's Model Evaluation page. The new model file is written to
+`models/hist_gradient_boosting.joblib` (excluded from Git). The runner will not
+overwrite either output; rename an old output before intentionally repeating it.
+This script never changes the API's active baseline model. Its comparison does
+not test unseen attack families or capture days, and its validation threshold
+may fail to meet the same recall on the test set. Inspect the actual report before
+making claims of improvement or changing the deployed model.
+
+### Audit errors and duplicate feature vectors
+
+Once the comparison has completed on your laptop, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.audit_model_errors
+```
+
+This reads the local training sample and held-out test indices. It reconstructs
+the 80,000 rows fitted by both models, checks whether test feature vectors exactly
+match any of those training vectors, reports model metrics separately for matching
+and nonmatching rows, and counts errors for each original attack label. It first
+verifies that both confusion matrices reproduce the earlier comparison report.
+The output is `reports/error_audit.json` and appears in the Model Evaluation page.
+
+A low exact-match count does **not** rule out leakage: different flows from the
+same capture or attack run can share context without identical feature vectors.
+The hash comparison has a tiny collision risk. For a stronger generalization test,
+collect source-file provenance and train afresh with whole capture groups held
+out; the existing saved model was trained using a random split.
 
 ## Disclaimer
 
