@@ -106,6 +106,14 @@ It requires the running backend and is not a standalone Android application.
 The local API has no authentication; do not expose it to a public network just
 to access the console from a physical phone.
 
+The console includes an optional installable web-app manifest, mobile navigation,
+searchable incidents, recent flow activity, and summarized import results. A
+supporting browser may offer **Install app** on `localhost` or `127.0.0.1`.
+Installation adds a standalone launcher for this same browser interface; the API
+must still be running on that device. It does not provide offline detection,
+background monitoring, a native Android package, or safe remote phone access.
+Using a separate physical phone would require a secure authenticated deployment.
+
 ## Model Evaluation
 
 The saved held-out random test evaluation at classification threshold 0.60 reports:

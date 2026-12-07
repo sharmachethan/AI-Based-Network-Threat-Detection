@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
   <title>Threat Desk · Network analysis</title>
+  <link rel="manifest" href="/console/manifest.webmanifest">
+  <link rel="icon" href="/console/icon-192.png" sizes="192x192" type="image/png">
   <link rel="stylesheet" href="/console/style.css">
   <script src="/console/app.js" defer></script>
 </head>
@@ -23,20 +25,22 @@
     </aside>
 
     <main class="content">
-      <header class="topbar"><div><span class="eyebrow">NETWORK OPERATIONS / ANALYST CONSOLE</span><h1 id="page-title">Overview</h1></div><div class="top-actions"><span id="connection" class="connection">Checking API</span><button id="refresh" class="button secondary">↻ Refresh</button></div></header>
+      <header class="topbar"><div><span class="eyebrow">NETWORK OPERATIONS / ANALYST CONSOLE</span><h1 id="page-title">Overview</h1></div><div class="top-actions"><span id="connection" class="connection">Checking API</span><button id="install-app" class="button secondary" hidden>Install app</button><button id="refresh" class="button secondary">↻ Refresh</button></div></header>
       <div id="message" class="message" role="status" aria-live="polite" hidden></div>
 
       <section class="view active" id="view-overview">
-        <div class="intro"><div><span class="eyebrow accent">INCIDENT WORKSPACE</span><h2>Clarity for every alert.</h2><p>Review flow predictions and recorded security alerts together, then document the analyst decision.</p></div><div class="intro-badge"><span>LOCAL</span><strong>01</strong><small>Analysis console</small></div></div>
+        <div class="intro"><div><span class="eyebrow accent">INCIDENT WORKSPACE</span><h2>Review. Investigate. Document.</h2><p>Bring model predictions and recorded security alerts into one local analyst workflow.</p></div><button class="button primary" data-go="incidents">Open incident queue →</button></div>
         <div class="stat-grid"><div class="stat"><span>OPEN INCIDENTS</span><strong id="stat-open">—</strong><small>Awaiting review</small></div><div class="stat"><span>HIGH SEVERITY</span><strong id="stat-high">—</strong><small>Of recent incidents</small></div><div class="stat"><span>RECORDED ALERTS</span><strong id="stat-events">—</strong><small>Most recent 200</small></div><div class="stat"><span>MODEL PREDICTIONS</span><strong id="stat-predictions">—</strong><small>Most recent 200</small></div></div>
         <div class="section-head"><div><span class="eyebrow">LATEST ACTIVITY</span><h2>Incident queue</h2></div><button class="text-button" data-go="incidents">View all incidents →</button></div>
         <div id="overview-incidents" class="cards"></div>
+        <div class="section-head"><div><span class="eyebrow">MODEL ACTIVITY</span><h2>Recent flow predictions</h2></div><button class="text-button" data-go="import">Import flows →</button></div>
+        <div id="recent-predictions" class="activity-list" aria-live="polite"></div>
         <div class="notice"><strong>Evaluation boundary</strong><p>Random-split test metrics are not proof of unseen-day detection. The Friday capture holdout is reported separately under Evaluation.</p></div>
       </section>
 
       <section class="view" id="view-incidents">
         <div class="section-head"><div><span class="eyebrow">INVESTIGATION</span><h2>Correlated incidents</h2></div><a class="button secondary" href="/incidents/export.csv" download>↓ Export CSV</a></div>
-        <div class="toolbar"><label for="status-filter">Status</label><select id="status-filter"><option value="">All statuses</option><option value="open">Open</option><option value="investigating">Investigating</option><option value="resolved">Resolved</option><option value="false_positive">False positive</option></select><span id="incident-count" class="muted"></span></div>
+        <div class="toolbar"><label for="status-filter">Status</label><select id="status-filter"><option value="">All statuses</option><option value="open">Open</option><option value="investigating">Investigating</option><option value="resolved">Resolved</option><option value="false_positive">False positive</option></select><label for="incident-search">Find</label><input id="incident-search" type="search" placeholder="ID or source key" autocomplete="off"><span id="incident-count" class="muted"></span></div>
         <div class="workspace"><div id="incident-list" class="incident-list"></div><div id="incident-detail" class="detail"><div class="empty">Select an incident to see its evidence and audit history.</div></div></div>
       </section>
 

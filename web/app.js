@@ -73,10 +73,21 @@ function renderOverview() {
     loadIncident(incident.id);
   }));
   replace($("#overview-incidents"), ...(cards.length ? cards : [element("p", "empty", "No incidents yet. Import the recorded demo alerts to populate this queue.")]));
+  const recent = state.predictions.slice(0, 6).map((item) => {
+    const row = element("div", "activity-row");
+    const identity = element("div", "activity-identity");
+    identity.append(element("strong", "", item.flow_id), element("small", "", formatDate(item.created_at)));
+    row.append(identity, badge(item.prediction), element("span", "activity-probability",
+      `${(Number(item.attack_probability) * 100).toFixed(1)}% attack score`));
+    return row;
+  });
+  replace($("#recent-predictions"), ...(recent.length ? recent : [element("p", "empty", "No flow predictions yet. Import a feature CSV to begin.")]));
 }
 function renderIncidents() {
   const status = $("#status-filter").value;
-  const rows = state.incidents.filter((incident) => !status || incident.status === status);
+  const search = $("#incident-search").value.trim().toLowerCase();
+  const rows = state.incidents.filter((incident) => (!status || incident.status === status) &&
+    (!search || String(incident.id).includes(search) || incident.correlation_key.toLowerCase().includes(search)));
   $("#incident-count").textContent = `${rows.length} shown · latest 200`;
   replace($("#incident-list"), ...(rows.length ? rows.map((incident) => incidentCard(incident, () => {
     state.selected = incident.id;
@@ -219,8 +230,19 @@ async function submitImport(form, fileInput, path, contentType) {
   target.textContent = "Processing local file…";
   try {
     const result = await api(path, { method: "POST", headers: { "Content-Type": contentType }, body: file });
-    target.textContent = JSON.stringify(result, null, 2);
-    message(`Import complete: ${result.saved} saved, ${result.failed} failed.`);
+    const summary = element("div", "import-summary");
+    for (const [label, value] of [["Saved", result.saved], ["Duplicates", result.duplicates],
+      ["Skipped", result.skipped], ["Failed", result.failed]]) {
+      if (typeof value !== "number") continue;
+      const tile = element("div", "import-stat");
+      tile.append(element("strong", "", value), element("span", "", label));
+      summary.append(tile);
+    }
+    const details = element("details", "import-details");
+    details.append(element("summary", "", "Show row-level result"),
+      element("pre", "", JSON.stringify(result, null, 2)));
+    replace(target, element("h3", "", "Import completed"), summary, details);
+    message(`Import complete: ${result.saved ?? 0} saved, ${result.failed ?? 0} failed.`);
     await refresh();
   } catch (error) { target.textContent = error.message; message(error.message, true); }
   finally { button.disabled = false; }
@@ -230,6 +252,21 @@ $$('[data-view]').forEach((button) => button.addEventListener("click", () => nav
 $$('[data-go]').forEach((button) => button.addEventListener("click", () => navigate(button.dataset.go)));
 $("#refresh").addEventListener("click", refresh);
 $("#status-filter").addEventListener("change", renderIncidents);
+$("#incident-search").addEventListener("input", renderIncidents);
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  $("#install-app").hidden = false;
+});
+$("#install-app").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  $("#install-app").hidden = true;
+});
+window.addEventListener("appinstalled", () => { $("#install-app").hidden = true; });
 $("#csv-form").addEventListener("submit", (event) => {
   event.preventDefault(); submitImport(event.currentTarget, "#csv-file", "/predict/batch", "text/csv");
 });
