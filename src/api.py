@@ -6,8 +6,10 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
+from pydantic import ValidationError
+from starlette.concurrency import run_in_threadpool
 import csv
 import io
 from pydantic import BaseModel, Field
@@ -27,6 +29,8 @@ CLASSIFICATION_THRESHOLD = 0.60
 MEDIUM_RISK_THRESHOLD = 0.50
 HIGH_RISK_THRESHOLD = 0.80
 EXPLANATION_FEATURE_COUNT = 5
+MAX_BATCH_BYTES = 2 * 1024 * 1024
+MAX_BATCH_ROWS = 1000
 
 
 # --------------------------------------------------
@@ -365,6 +369,79 @@ def list_predictions(
             status_code=500,
             detail="Unable to retrieve saved predictions.",
         ) from exc
+
+
+@app.post("/predict/batch", tags=["Detection"])
+async def predict_csv_batch(request: Request):
+    """Process a small CIC feature CSV and report errors by physical data row.
+
+    Rows are independently saved; a failed row does not roll back earlier rows.
+    The endpoint accepts raw text/csv, not a multipart upload.
+    """
+    content_type = request.headers.get("content-type", "").split(";", 1)[0].lower()
+    if content_type != "text/csv":
+        raise HTTPException(status_code=415, detail="Send a raw text/csv body")
+
+    chunks = []
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_BATCH_BYTES:
+            raise HTTPException(status_code=413, detail="CSV exceeds 2 MiB limit")
+        chunks.append(chunk)
+    try:
+        csv_text = b"".join(chunks).decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise HTTPException(status_code=422, detail="CSV must be UTF-8") from exc
+
+    try:
+        reader = csv.DictReader(io.StringIO(csv_text, newline=""), strict=True)
+        headers = reader.fieldnames
+        required = {"flow_id", *feature_columns}
+        allowed = required | {"correlation_key"}
+        if not headers or len(headers) != len(set(headers)):
+            raise HTTPException(status_code=422, detail="Missing or duplicate CSV headers")
+        if not required.issubset(headers) or set(headers) - allowed:
+            raise HTTPException(status_code=422, detail={
+                "missing_columns": sorted(required - set(headers)),
+                "unexpected_columns": sorted(set(headers) - allowed),
+            })
+        # Read and validate the full bounded batch before writing any predictions.
+        rows = []
+        for row in reader:
+            if len(rows) >= MAX_BATCH_ROWS:
+                raise HTTPException(status_code=413, detail="CSV exceeds 1000-row limit")
+            rows.append((reader.line_num, row))
+    except csv.Error as exc:
+        raise HTTPException(status_code=422, detail=f"Invalid CSV: {exc}") from exc
+
+    if not rows:
+        raise HTTPException(status_code=422, detail="CSV contains no data rows")
+    results = []
+    for line, row in rows:
+        if None in row or any(value is None for value in row.values()):
+            results.append({"line": line, "error": "Incorrect number of columns"})
+            continue
+        try:
+            payload = PredictionRequest.model_validate({
+                "flow_id": row["flow_id"],
+                "features": {name: row[name] for name in feature_columns},
+                "correlation_key": row.get("correlation_key") or None,
+            })
+            prediction = await run_in_threadpool(predict, payload)
+            results.append({"line": line, "flow_id": payload.flow_id,
+                            "record_id": prediction["record_id"],
+                            "prediction": prediction["prediction"],
+                            "attack_probability": prediction["attack_probability"],
+                            "incident_id": prediction["incident_id"]})
+        except (ValidationError, HTTPException) as exc:
+            detail = exc.detail if isinstance(exc, HTTPException) else exc.errors(
+                include_url=False, include_context=False, include_input=False
+            )
+            results.append({"line": line, "flow_id": row.get("flow_id"),
+                            "error": detail})
+    return {"rows": len(rows), "saved": sum("record_id" in row for row in results),
+            "failed": sum("error" in row for row in results), "results": results}
 
 
 @app.get("/incidents", tags=["Incidents"])

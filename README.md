@@ -15,6 +15,7 @@ A machine-learning-based network traffic classification system that identifies n
 - Automated tests for API, database, and dashboard functionality
 - Incident correlation using an explicit grouping key, analyst status and notes,
   audit trail, and CSV export (local prototype)
+- Bounded CSV batch prediction with per-row results and a dashboard import page
 
 ## Technology Stack
 
@@ -135,12 +136,46 @@ The latest recorded full test run completed with 25 passing tests. Rerun the com
 | `GET /health` | Service health |
 | `POST /predict` | Classify a network flow |
 | `GET /predictions` | Retrieve stored prediction records |
+| `POST /predict/batch` | Analyze up to 1,000 feature rows from a raw UTF-8 CSV |
 | `GET /incidents` | List correlated incidents; optional `status` and `limit` filters |
 | `GET /incidents/{id}` | Incident details, linked alerts and audit trail |
 | `PATCH /incidents/{id}` | Update incident status and analyst note |
 | `GET /incidents/export.csv` | Export up to 200 recent incident summaries |
 
 Prediction requests must provide the expected model feature names and numeric values. Refer to the API documentation at `/docs` for the request schema.
+
+## CSV batch demonstration
+
+With the local model and `data/binary_network_flows.csv` available, generate a
+small labelled-source sample **for demonstration only**:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.create_batch_demo --count 20
+```
+
+Use `--attacks-only` to select rows labelled as attacks in the source data. The
+result is `data/batch_demo.csv`; the source label is never exported to the API.
+This is not a new held-out evaluation, and these are historical dataset flows,
+not live traffic. The script skips non-finite feature rows and reports if it
+cannot find any matching rows. The generated file stays in the ignored data
+folder, outside Git.
+
+Open the Streamlit **Batch Import** page, upload `data/batch_demo.csv`, and click
+**Analyze and store flows** while FastAPI is running. Alternatively, send a raw
+CSV body from PowerShell:
+
+```powershell
+curl.exe -X POST -H "Content-Type: text/csv" --data-binary "@data/batch_demo.csv" http://127.0.0.1:8000/predict/batch
+```
+
+The CSV header must contain `flow_id` and every exact model feature name;
+`correlation_key` is optional. Unexpected or duplicate columns are rejected.
+The API caps uploads at 2 MiB and 1,000 data rows. It checks CSV structure
+before processing, then saves each valid row independently and reports failed
+rows with their line numbers. A retry can create duplicate prediction history
+records; inspect the result before retrying. Batch inputs should contain flow
+features already extracted in the trained schema, not raw packets or Suricata
+event records.
 
 ## Incident demonstration
 
