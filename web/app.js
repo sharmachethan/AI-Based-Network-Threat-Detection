@@ -229,26 +229,58 @@ async function loadGeneralization() {
   replace(container, element("p", "muted", "Loading derived failure analysis…"));
   try {
     const data = await api("/evaluation/generalization");
-    const intro = element("p", "", `The Friday test has ${data.friday.test_rows.toLocaleString()} flows. ` +
-      `Its attack source labels (${data.friday.attack_source_labels_absent_from_training.join(", ")}) ` +
-      "were absent from this experiment's training sample. These are dataset labels, not proven real-world zero days.");
-    const rows = [];
-    const familyRows = [];
-    for (const experiment of data.friday.experiments) {
-      for (const [name, model] of Object.entries(experiment.models)) {
-        const modelLabel = name === "logistic_regression" ? "Logistic Regression" : "Gradient Boosting";
-        const sampleLabel = experiment.training_sampling === "uniform" ? "Uniform" : "Attack enriched";
-        rows.push([sampleLabel, modelLabel, percent(model.attack_recall),
-          model.false_positives.toLocaleString(), model.false_positives_per_1000_benign.toFixed(1)]);
-        familyRows.push([sampleLabel, modelLabel,
-          ...["Bot", "DDoS", "PortScan"].map((label) => percent(model.source_labels[label]?.recall))]);
+    const daySections = [];
+    for (const day of ["friday", "tuesday"]) {
+      const report = data[day];
+      const families = report.attack_source_labels_absent_from_training;
+      const group = element("div", "eval-group");
+      group.append(element("h3", "", `${day[0].toUpperCase()}${day.slice(1)} held out · ${report.test_rows.toLocaleString()} flows`),
+        element("p", "", `Test mix: ${report.test_class_counts.benign.toLocaleString()} benign and ` +
+          `${report.test_class_counts.attack.toLocaleString()} attacks. ` +
+          `Attack source labels absent from training: ${families.join(", ")}.`));
+      const rows = [];
+      const familyRows = [];
+      for (const experiment of report.experiments) {
+        for (const [name, model] of Object.entries(experiment.models)) {
+          const modelLabel = name === "logistic_regression" ? "Logistic Regression" : "Gradient Boosting";
+          const sampleLabel = experiment.training_sampling === "uniform" ? "Uniform" : "Attack enriched";
+          rows.push([sampleLabel, modelLabel, percent(model.attack_recall),
+            model.false_positives.toLocaleString(), model.false_positives_per_1000_benign.toFixed(1)]);
+          familyRows.push([sampleLabel, modelLabel,
+            ...families.map((label) => percent(model.source_labels[label]?.recall))]);
+        }
       }
+      group.append(element("h3", "", "Alert load"),
+        table(["Training", "Model", "Attack recall", "False positives", "False positives / 1,000 benign"], rows),
+        element("h3", "", "Recall by source label"),
+        table(["Training", "Model", ...families], familyRows));
+      daySections.push(group);
     }
+    const thursday = data.thursday;
+    const thursdayGroup = element("div", "eval-group");
+    thursdayGroup.append(element("h3", "", `Thursday held out · ${thursday.test_rows.toLocaleString()} flows`),
+      element("p", "", `The threshold was selected on Wednesday for at most ${thursday.validation_budget_fp_per_1000_benign} ` +
+        "false alerts per 1,000 benign flows. Both models missed the 80% validation recall goal. " +
+        "Thursday is a separate experimental policy; the validation alert budget did not hold on the test capture."));
+    const thursdayRows = [];
+    const thursdayFamilies = [];
+    const labels = thursday.attack_source_labels_absent_from_training;
+    for (const [name, model] of Object.entries(thursday.models)) {
+      const modelLabel = name === "logistic_regression" ? "Logistic Regression" : "Gradient Boosting";
+      thursdayRows.push([modelLabel, percent(model.validation.attack_recall),
+        model.validation.false_positives_per_1000_benign.toFixed(1),
+        model.validation.recall_floor_80pct_met ? "Yes" : "No", percent(model.test.attack_recall),
+        percent(model.test.attack_precision), model.test.false_positives_per_1000_benign.toFixed(1)]);
+      thursdayFamilies.push([modelLabel, ...labels.map((label) => percent(model.source_labels[label]?.recall))]);
+    }
+    const displayLabel = (label) => label.replaceAll("�", "").replace(/\s+/g, " ").trim();
+    thursdayGroup.append(table(["Model", "Validation recall", "Validation FP / 1,000", "80% goal met",
+      "Thursday recall", "Thursday precision", "Thursday FP / 1,000"], thursdayRows),
+      element("h3", "", "Recall by Thursday source label"),
+      table(["Model", ...labels.map(displayLabel)], thursdayFamilies));
+    daySections.push(thursdayGroup);
     const limit = element("p", "muted", data.limitations.join(" "));
-    replace(container, intro, element("h3", "", "Alert load on held-out Friday"),
-      table(["Training", "Model", "Attack recall", "False positives", "False positives / 1,000 benign"], rows),
-      element("h3", "", "Recall by Friday source label"),
-      table(["Training", "Model", "Bot", "DDoS", "PortScan"], familyRows), limit);
+    replace(container, ...daySections, limit);
   } catch (error) { replace(container, element("p", "empty", error.message)); }
 }
 async function submitImport(form, fileInput, path, contentType) {

@@ -158,7 +158,7 @@ environment variable. GitHub Actions runs the same synthetic-model tests on Pyth
 See [demo and handover](docs/DEMO_AND_HANDOVER.md) for a guided presentation,
 measured results, limitations, and a local real-model inference benchmark.
 
-For a validated breakdown of **Friday capture generalization**, including
+For a validated breakdown of **Tuesday, Thursday and Friday capture generalization**, including
 source-label recall and false alerts per 1,000 benign flows, run
 `python -m src.generalization_dossier` and open the Evaluation view. The derived
 report is committed at `reports/generalization_dossier.json`; it does not run a
@@ -166,6 +166,9 @@ new model experiment. See [generalization and final scope](docs/GENERALIZATION_A
 for the evidence and the remaining research and deployment gates. Incident
 details also offer a downloadable local JSON case record with linked evidence
 and audit history.
+The capture-day evaluator also accepts `--max-fp-per-1000 10` for a separate,
+exploratory validation-budget threshold policy; see the scope document before
+running a new held-out-day experiment.
 
 ## API Overview
 

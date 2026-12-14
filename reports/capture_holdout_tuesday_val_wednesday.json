@@ -1,0 +1,211 @@
+{
+  "created_at_utc": "2026-12-14T09:28:04.384281+00:00",
+  "evaluation": "capture-DAY holdout; models retrained from other source CSV files",
+  "test_day": "tuesday",
+  "validation_day": "wednesday",
+  "training_sampling": "per-source uniform",
+  "training_files": {
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": {
+      "source_rows": 225745,
+      "sampled_rows": 15000,
+      "sampled_attack_rows": 8603
+    },
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": {
+      "source_rows": 286467,
+      "sampled_rows": 15000,
+      "sampled_attack_rows": 8270
+    },
+    "Friday-WorkingHours-Morning.pcap_ISCX.csv": {
+      "source_rows": 191033,
+      "sampled_rows": 15000,
+      "sampled_attack_rows": 157
+    },
+    "Monday-WorkingHours.pcap_ISCX.csv": {
+      "source_rows": 529918,
+      "sampled_rows": 15000,
+      "sampled_attack_rows": 0
+    },
+    "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": {
+      "source_rows": 288602,
+      "sampled_rows": 15000,
+      "sampled_attack_rows": 2
+    },
+    "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": {
+      "source_rows": 170366,
+      "sampled_rows": 15000,
+      "sampled_attack_rows": 195
+    }
+  },
+  "validation_files": {
+    "Wednesday-workingHours.pcap_ISCX.csv": {
+      "source_rows": 692703,
+      "sampled_rows": 12000
+    }
+  },
+  "test_files": {
+    "Tuesday-WorkingHours.pcap_ISCX.csv": 445909
+  },
+  "training_rows": 90000,
+  "validation_rows": 12000,
+  "test_rows": 445909,
+  "feature_count": 78,
+  "class_counts": {
+    "train": {
+      "benign": 72773,
+      "attack": 17227
+    },
+    "validation": {
+      "benign": 7649,
+      "attack": 4351
+    },
+    "test": {
+      "benign": 432074,
+      "attack": 13835
+    }
+  },
+  "threshold_selection": {
+    "logistic_regression": {
+      "policy": "Highest observed validation threshold retaining >=80% attack recall",
+      "validation": {
+        "threshold": 4.055297451338474e-25,
+        "records": 12000,
+        "true_negatives": 159,
+        "false_positives": 7490,
+        "false_negatives": 870,
+        "true_positives": 3481,
+        "accuracy": 0.30333333333333334,
+        "attack_precision": 0.3172910400145839,
+        "attack_recall": 0.8000459664444955,
+        "attack_f1": 0.4543793238480616,
+        "macro_f1": 0.2455118559779603,
+        "false_positive_rate": 0.9792129690155575,
+        "roc_auc": 0.5580879834044851,
+        "prediction_seconds": null,
+        "mean_prediction_ms_per_row": null
+      },
+      "score_quantiles": {
+        "benign": [
+          3.4619585168896025e-32,
+          3.8592862295015494e-05,
+          0.8602169690146358
+        ],
+        "attack": [
+          5.390226174088904e-41,
+          0.20972991097396615,
+          0.9999999999999964
+        ]
+      }
+    },
+    "hist_gradient_boosting": {
+      "policy": "Highest observed validation threshold retaining >=80% attack recall",
+      "validation": {
+        "threshold": 0.00010189487952969809,
+        "records": 12000,
+        "true_negatives": 3720,
+        "false_positives": 3929,
+        "false_negatives": 865,
+        "true_positives": 3486,
+        "accuracy": 0.6005,
+        "attack_precision": 0.4701281186783547,
+        "attack_recall": 0.8011951275568835,
+        "attack_f1": 0.5925548189699134,
+        "macro_f1": 0.6003480323392971,
+        "false_positive_rate": 0.5136619165904039,
+        "roc_auc": 0.7677936458196211,
+        "prediction_seconds": null,
+        "mean_prediction_ms_per_row": null
+      },
+      "score_quantiles": {
+        "benign": [
+          7.512127135713034e-05,
+          0.00010791599808266521,
+          0.015734955759300735
+        ],
+        "attack": [
+          3.96069826268229e-42,
+          0.0055213092411821605,
+          0.38125610837287965
+        ]
+      }
+    }
+  },
+  "test": {
+    "logistic_regression": {
+      "summary": {
+        "threshold": 4.055297451338474e-25,
+        "records": 445909,
+        "true_negatives": 6682,
+        "false_positives": 425392,
+        "false_negatives": 149,
+        "true_positives": 13686,
+        "accuracy": 0.0456774812798127,
+        "attack_precision": 0.03116986048037023,
+        "attack_recall": 0.989230213227322,
+        "attack_f1": 0.06043544786747124,
+        "macro_f1": 0.045441975195398165,
+        "false_positive_rate": 0.9845350564949522,
+        "roc_auc": 0.6612307179528683,
+        "prediction_seconds": null,
+        "mean_prediction_ms_per_row": null
+      },
+      "source_labels": {
+        "BENIGN": {
+          "records": 432074,
+          "errors": 425392,
+          "appeared_in_training": true
+        },
+        "FTP-Patator": {
+          "records": 7938,
+          "errors": 147,
+          "appeared_in_training": false
+        },
+        "SSH-Patator": {
+          "records": 5897,
+          "errors": 2,
+          "appeared_in_training": false
+        }
+      }
+    },
+    "hist_gradient_boosting": {
+      "summary": {
+        "threshold": 0.00010189487952969809,
+        "records": 445909,
+        "true_negatives": 218121,
+        "false_positives": 213953,
+        "false_negatives": 2,
+        "true_positives": 13833,
+        "accuracy": 0.5201823690483933,
+        "attack_precision": 0.060728051767887405,
+        "attack_recall": 0.9998554391037224,
+        "attack_f1": 0.11450163686103443,
+        "macro_f1": 0.39271991471979567,
+        "false_positive_rate": 0.4951767521304221,
+        "roc_auc": 0.9377289073307707,
+        "prediction_seconds": null,
+        "mean_prediction_ms_per_row": null
+      },
+      "source_labels": {
+        "BENIGN": {
+          "records": 432074,
+          "errors": 213953,
+          "appeared_in_training": true
+        },
+        "FTP-Patator": {
+          "records": 7938,
+          "errors": 0,
+          "appeared_in_training": false
+        },
+        "SSH-Patator": {
+          "records": 5897,
+          "errors": 2,
+          "appeared_in_training": false
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Only a sampled subset of training and validation captures is used; held-out test captures are scored in full.",
+    "Within-dataset day holdout does not establish performance on other organizations or live traffic.",
+    "This evaluates newly fitted models, not the model currently served by the API."
+  ]
+}

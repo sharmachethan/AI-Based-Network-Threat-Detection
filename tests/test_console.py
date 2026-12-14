@@ -49,6 +49,9 @@ def test_generalization_exhibit_and_case_export(tmp_path, monkeypatch):
     assert dossier.status_code == 200
     assert dossier.json()["friday"]["attack_source_labels_absent_from_training"] == [
         "Bot", "DDoS", "PortScan"]
+    assert dossier.json()["tuesday"]["attack_source_labels_absent_from_training"] == [
+        "FTP-Patator", "SSH-Patator"]
+    assert dossier.json()["thursday"]["validation_budget_fp_per_1000_benign"] == 10
     assert "generalization-content" in client.get("/console/").text
 
     monkeypatch.setattr(database, "DB_PATH", tmp_path / "case.db")

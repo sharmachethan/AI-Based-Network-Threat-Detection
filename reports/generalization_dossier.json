@@ -1,12 +1,15 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "provenance": [
     "model_comparison.json",
     "error_audit.json",
     "capture_holdout_friday_val_wednesday.json",
-    "capture_holdout_friday_val_wednesday_balanced.json"
+    "capture_holdout_friday_val_wednesday_balanced.json",
+    "capture_holdout_tuesday_val_wednesday.json",
+    "capture_holdout_tuesday_val_wednesday_balanced.json",
+    "capture_holdout_thursday_val_wednesday_balanced_fp10.json"
   ],
-  "protocol": "Friday capture-day test; Wednesday threshold validation; models retrained per training sample",
+  "protocol": "Tuesday and Friday capture-day tests; Wednesday threshold validation; models retrained per training sample and test day",
   "random_split": {
     "test_rows": 566149,
     "exact_feature_overlap_rows": 24104,
@@ -193,10 +196,275 @@
       }
     ]
   },
+  "tuesday": {
+    "test_rows": 445909,
+    "test_class_counts": {
+      "benign": 432074,
+      "attack": 13835
+    },
+    "attack_source_labels_absent_from_training": [
+      "FTP-Patator",
+      "SSH-Patator"
+    ],
+    "experiments": [
+      {
+        "training_sampling": "uniform",
+        "training_class_counts": {
+          "benign": 72773,
+          "attack": 17227
+        },
+        "models": {
+          "logistic_regression": {
+            "threshold": 4.055297451338474e-25,
+            "attack_recall": 0.989230213227322,
+            "attack_precision": 0.03116986048037023,
+            "false_positives": 425392,
+            "false_negatives": 149,
+            "false_positives_per_1000_benign": 984.5350564949523,
+            "source_labels": {
+              "BENIGN": {
+                "records": 432074,
+                "errors": 425392,
+                "recall": null,
+                "appeared_in_training": true
+              },
+              "FTP-Patator": {
+                "records": 7938,
+                "errors": 147,
+                "recall": 0.9814814814814815,
+                "appeared_in_training": false
+              },
+              "SSH-Patator": {
+                "records": 5897,
+                "errors": 2,
+                "recall": 0.9996608444972019,
+                "appeared_in_training": false
+              }
+            }
+          },
+          "hist_gradient_boosting": {
+            "threshold": 0.00010189487952969809,
+            "attack_recall": 0.9998554391037224,
+            "attack_precision": 0.060728051767887405,
+            "false_positives": 213953,
+            "false_negatives": 2,
+            "false_positives_per_1000_benign": 495.17675213042213,
+            "source_labels": {
+              "BENIGN": {
+                "records": 432074,
+                "errors": 213953,
+                "recall": null,
+                "appeared_in_training": true
+              },
+              "FTP-Patator": {
+                "records": 7938,
+                "errors": 0,
+                "recall": 1.0,
+                "appeared_in_training": false
+              },
+              "SSH-Patator": {
+                "records": 5897,
+                "errors": 2,
+                "recall": 0.9996608444972019,
+                "appeared_in_training": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "training_sampling": "attack_enriched",
+        "training_class_counts": {
+          "benign": 70818,
+          "attack": 19182
+        },
+        "models": {
+          "logistic_regression": {
+            "threshold": 1.8101863716094392e-11,
+            "attack_recall": 0.9168774846404047,
+            "attack_precision": 0.030141165680178113,
+            "false_positives": 408168,
+            "false_negatives": 1150,
+            "false_positives_per_1000_benign": 944.6715146016654,
+            "source_labels": {
+              "BENIGN": {
+                "records": 432074,
+                "errors": 408168,
+                "recall": null,
+                "appeared_in_training": true
+              },
+              "FTP-Patator": {
+                "records": 7938,
+                "errors": 1148,
+                "recall": 0.855379188712522,
+                "appeared_in_training": false
+              },
+              "SSH-Patator": {
+                "records": 5897,
+                "errors": 2,
+                "recall": 0.9996608444972019,
+                "appeared_in_training": false
+              }
+            }
+          },
+          "hist_gradient_boosting": {
+            "threshold": 0.037166450922534275,
+            "attack_recall": 0.6794362125045176,
+            "attack_precision": 0.628174284950548,
+            "false_positives": 5564,
+            "false_negatives": 4435,
+            "false_positives_per_1000_benign": 12.877423774631197,
+            "source_labels": {
+              "BENIGN": {
+                "records": 432074,
+                "errors": 5564,
+                "recall": null,
+                "appeared_in_training": true
+              },
+              "FTP-Patator": {
+                "records": 7938,
+                "errors": 3965,
+                "recall": 0.50050390526581,
+                "appeared_in_training": false
+              },
+              "SSH-Patator": {
+                "records": 5897,
+                "errors": 470,
+                "recall": 0.9202984568424623,
+                "appeared_in_training": false
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "thursday": {
+    "test_rows": 458968,
+    "training_class_counts": {
+      "benign": 50534,
+      "attack": 24466
+    },
+    "validation_class_counts": {
+      "benign": 7649,
+      "attack": 4351
+    },
+    "test_class_counts": {
+      "benign": 456752,
+      "attack": 2216
+    },
+    "validation_budget_fp_per_1000_benign": 10,
+    "attack_source_labels_absent_from_training": [
+      "Infiltration",
+      "Web Attack \ufffd Brute Force",
+      "Web Attack \ufffd Sql Injection",
+      "Web Attack \ufffd XSS"
+    ],
+    "models": {
+      "logistic_regression": {
+        "validation": {
+          "attack_recall": 0.32820041369800046,
+          "false_positives": 76,
+          "false_positives_per_1000_benign": 9.935939338475618,
+          "recall_floor_80pct_met": false
+        },
+        "test": {
+          "attack_recall": 0.004512635379061372,
+          "attack_precision": 0.00014714537963507945,
+          "false_positives": 67950,
+          "false_negatives": 2206,
+          "false_positives_per_1000_benign": 148.7678214873717
+        },
+        "source_labels": {
+          "BENIGN": {
+            "records": 456752,
+            "errors": 67950,
+            "recall": null,
+            "appeared_in_training": true
+          },
+          "Infiltration": {
+            "records": 36,
+            "errors": 26,
+            "recall": 0.2777777777777778,
+            "appeared_in_training": false
+          },
+          "Web Attack \ufffd Brute Force": {
+            "records": 1507,
+            "errors": 1507,
+            "recall": 0.0,
+            "appeared_in_training": false
+          },
+          "Web Attack \ufffd Sql Injection": {
+            "records": 21,
+            "errors": 21,
+            "recall": 0.0,
+            "appeared_in_training": false
+          },
+          "Web Attack \ufffd XSS": {
+            "records": 652,
+            "errors": 652,
+            "recall": 0.0,
+            "appeared_in_training": false
+          }
+        }
+      },
+      "hist_gradient_boosting": {
+        "validation": {
+          "attack_recall": 0.3989887382210986,
+          "false_positives": 75,
+          "false_positives_per_1000_benign": 9.805203294548306,
+          "recall_floor_80pct_met": false
+        },
+        "test": {
+          "attack_recall": 0.8262635379061372,
+          "attack_precision": 0.029940805180364325,
+          "false_positives": 59323,
+          "false_negatives": 385,
+          "false_positives_per_1000_benign": 129.88010999404491
+        },
+        "source_labels": {
+          "BENIGN": {
+            "records": 456752,
+            "errors": 59323,
+            "recall": null,
+            "appeared_in_training": true
+          },
+          "Infiltration": {
+            "records": 36,
+            "errors": 34,
+            "recall": 0.05555555555555555,
+            "appeared_in_training": false
+          },
+          "Web Attack \ufffd Brute Force": {
+            "records": 1507,
+            "errors": 252,
+            "recall": 0.8327803583278036,
+            "appeared_in_training": false
+          },
+          "Web Attack \ufffd Sql Injection": {
+            "records": 21,
+            "errors": 15,
+            "recall": 0.2857142857142857,
+            "appeared_in_training": false
+          },
+          "Web Attack \ufffd XSS": {
+            "records": 652,
+            "errors": 84,
+            "recall": 0.8711656441717791,
+            "appeared_in_training": false
+          }
+        }
+      }
+    }
+  },
   "limitations": [
     "Derived from saved reports; no new fit, score, threshold selection or independent test.",
-    "Random-split and Friday models have different training conditions and must not be ranked as paired trials.",
+    "Random-split and capture-day models have different training conditions and must not be ranked as paired trials.",
+    "Tuesday and Friday training sets differ (90,000 versus 60,000 rows); cross-day values are stress tests, not a paired model comparison.",
+    "Tuesday and Friday thresholds were chosen on Wednesday for at least 80% attack recall, not for a false-alarm budget.",
+    "Thursday instead uses a 10-per-1,000 validation false-alert budget; neither model reached 80% validation recall.",
+    "The Thursday false-alert budget did not transfer to the held-out capture.",
     "Absent source labels are dataset labels, not evidence of real-world zero-day detection.",
-    "The Friday capture is from the same overall dataset, not a new organization or live network."
+    "All three test days belong to the same CIC-IDS2017 collection, not a new organization or live network."
   ]
 }

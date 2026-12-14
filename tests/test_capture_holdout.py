@@ -59,6 +59,19 @@ def test_threshold_adapts_to_tiny_validation_probabilities():
     assert selected["false_positives"] == 0
 
 
+def test_alert_budget_handles_ties_and_reports_unmet_recall_floor():
+    y = np.array([0, 0, 0, 1, 1, 1])
+    scores = np.array([.8, .8, .1, .8, .7, .6])
+    threshold, selected, feasible = holdout.choose_alert_budget_threshold(y, scores, 0)
+    assert threshold > .8
+    assert selected["false_positives"] == 0
+    assert not feasible
+    threshold, selected, feasible = holdout.choose_alert_budget_threshold(y, scores, 1000)
+    assert threshold == pytest.approx(.1)
+    assert selected["attack_recall"] == 1
+    assert feasible
+
+
 def test_scoring_preserves_probabilities_below_float32_range(tmp_path):
     source = tmp_path / "Friday-capture.csv"
     pd.DataFrame({"duration": [1e-60, 1e-40], "Label": ["BENIGN", "FridayAttack"]
@@ -97,3 +110,16 @@ def test_balanced_report_has_separate_filename(capture_sources):
     assert report["training_sampling"] == "per-source attack-enriched"
     assert (capture_sources / "reports" /
             "capture_holdout_friday_val_wednesday_balanced.json").exists()
+
+
+def test_budget_report_is_separate_and_discloses_validation_feasibility(capture_sources):
+    report = holdout.main(["--test-day", "Thursday", "--validation-day", "Wednesday",
+                           "--balanced-train", "--max-fp-per-1000", "10"])
+    assert (capture_sources / "reports" /
+            "capture_holdout_thursday_val_wednesday_balanced_fp10.json").exists()
+    assert report["max_validation_fp_per_1000_benign"] == 10
+    for item in report["threshold_selection"].values():
+        assert item["max_fp_per_1000_benign"] == 10
+        assert isinstance(item["validation_recall_floor_80pct_met"], bool)
+        benign = report["class_counts"]["validation"]["benign"]
+        assert item["validation"]["false_positives"] <= int(benign * .01)

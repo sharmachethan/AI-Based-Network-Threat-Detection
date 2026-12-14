@@ -605,7 +605,7 @@ def generalization_dossier():
         report = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise HTTPException(status_code=503, detail="Generalization dossier unavailable") from exc
-    if report.get("schema_version") != 1:
+    if report.get("schema_version") != 3:
         raise HTTPException(status_code=503, detail="Unsupported generalization dossier")
     return report
 

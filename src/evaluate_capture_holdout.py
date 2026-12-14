@@ -134,6 +134,30 @@ def choose_recall_threshold(y, scores, minimum_recall=.80):
     return threshold, selected
 
 
+def choose_alert_budget_threshold(y, scores, max_fp_per_1000=10, minimum_recall=.80):
+    """Maximize validation recall subject to a benign false-alert budget.
+
+    Scores tied at the boundary are handled as one group. This experimental
+    policy uses only the validation capture; it cannot guarantee the budget on
+    a different capture. Report recall-floor feasibility instead of hiding it.
+    """
+    y = np.asarray(y)
+    scores = np.asarray(scores, dtype=np.float64)
+    if not np.isfinite(scores).all() or set(y) != {0, 1}:
+        raise ValueError("Validation requires two classes and finite scores")
+    if not 0 <= max_fp_per_1000 <= 1000:
+        raise ValueError("False-positive budget must be between 0 and 1000")
+    benign = np.sort(scores[y == 0])
+    allowed = int(np.floor(len(benign) * max_fp_per_1000 / 1000))
+    candidates = np.unique(scores)
+    false_positives = len(benign) - np.searchsorted(benign, candidates, side="left")
+    eligible = np.flatnonzero(false_positives <= allowed)
+    threshold = (float(candidates[eligible[0]]) if len(eligible)
+                 else float(np.nextafter(candidates[-1], np.inf)))
+    selected = metrics(y, scores, threshold)
+    return threshold, selected, selected["attack_recall"] >= minimum_recall
+
+
 def score_files(paths, features, models, thresholds):
     labels = []
     scores = {name: [] for name in models}
@@ -169,11 +193,15 @@ def main(argv=None):
     parser.add_argument("--validation-day", required=True)
     parser.add_argument("--balanced-train", action="store_true",
                         help="Enrich rare attacks in training samples only")
+    parser.add_argument("--max-fp-per-1000", type=float,
+                        help="Exploratory validation threshold policy: cap false alerts per 1,000 benign flows")
     args = parser.parse_args(argv)
     test_day = args.test_day.casefold()
     validation_day = args.validation_day.casefold()
     if test_day == validation_day or not test_day.isalpha() or not validation_day.isalpha():
         parser.error("Select two distinct weekday names")
+    if args.max_fp_per_1000 is not None and not 0 <= args.max_fp_per_1000 <= 1000:
+        parser.error("--max-fp-per-1000 must be between 0 and 1000")
     source = ROOT / "MachineLearningCSV" / "MachineLearningCVE"
     csv_files = sorted(source.glob("*.csv"))
     if not csv_files:
@@ -187,6 +215,8 @@ def main(argv=None):
     if not train_files:
         raise ValueError("No remaining capture files for training")
     suffix = "_balanced" if args.balanced_train else ""
+    if args.max_fp_per_1000 is not None:
+        suffix += "_fp" + f"{args.max_fp_per_1000:g}".replace(".", "p")
     report_path = ROOT / "reports" / f"capture_holdout_{test_day}_val_{validation_day}{suffix}.json"
     if report_path.exists():
         raise FileExistsError(f"Report exists; rename it before rerunning: {report_path}")
@@ -238,10 +268,18 @@ def main(argv=None):
     selection = {}
     for name, model in models.items():
         scores = model.predict_proba(X_val)[:, list(model.classes_).index(1)]
-        threshold, chosen = choose_recall_threshold(y_val, scores, minimum_recall=.80)
-        policy = "Highest observed validation threshold retaining >=80% attack recall"
+        if args.max_fp_per_1000 is None:
+            threshold, chosen = choose_recall_threshold(y_val, scores, minimum_recall=.80)
+            policy = "Highest observed validation threshold retaining >=80% attack recall"
+            recall_floor_met = True
+        else:
+            threshold, chosen, recall_floor_met = choose_alert_budget_threshold(
+                y_val, scores, max_fp_per_1000=args.max_fp_per_1000)
+            policy = "Maximum validation attack recall under a specified benign false-alert budget"
         thresholds[name] = threshold
         selection[name] = {"policy": policy, "validation": chosen,
+                           "max_fp_per_1000_benign": args.max_fp_per_1000,
+                           "validation_recall_floor_80pct_met": recall_floor_met,
                            "score_quantiles": {
                                label: [float(v) for v in np.quantile(scores[y_val == cls],
                                                                    [.01, .5, .99])]
@@ -279,6 +317,7 @@ def main(argv=None):
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "evaluation": "capture-DAY holdout; models retrained from other source CSV files",
         "test_day": test_day, "validation_day": validation_day,
+        "max_validation_fp_per_1000_benign": args.max_fp_per_1000,
         "training_sampling": "per-source attack-enriched" if args.balanced_train
                              else "per-source uniform",
         "training_files": training_file_counts,

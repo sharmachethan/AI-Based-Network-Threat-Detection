@@ -28,9 +28,9 @@ Open `http://127.0.0.1:8000/console/` in a browser. The responsive layout can be
 4. **Analyst workflow (2 minutes).** Open Incidents, select the recorded-alert incident, add an investigation note, change the status, save, and show the evidence and audit trail. Export CSV if useful. Status and notes are local analyst decisions, not an automated response.
 5. **Evaluation (1 minute).** Show the random-split metrics, exact feature overlap audit, and capture-day reports. Explain why the strong random-split tree score does not justify using it on new days.
 
-In Evaluation, open **Friday capture generalization** to show the per-label
-recall and false alerts per 1,000 benign flows. The Friday attack labels are
-absent from the training sample in this experiment; this does not establish
+In Evaluation, open **Capture-day generalization** to show Tuesday, Thursday
+and Friday per-label recall and false alerts per 1,000 benign flows. The attack labels on
+each held-out day are absent from that experiment's training sample; this does not establish
 real-world zero-day performance. In an incident, use **Download case JSON** to
 demonstrate a portable record of linked evidence and analyst audit history.
 The exhibit is regenerated from the saved reports with
@@ -46,6 +46,8 @@ The browser console and Streamlit pages share the same API and SQLite storage. R
 | Random split, 566,149 test rows | Logistic Regression: attack recall 93.67%, precision 73.08%, 38,483 false positives. Histogram Gradient Boosting: recall 94.89%, precision 99.82%, 192 false positives. | A benchmark on related CIC-IDS2017 records, with 24,104 exact training-feature overlaps in the test set. |
 | Whole Friday held out, Wednesday threshold validation, uniform capped training | Logistic Regression: 99.42% attack recall, 403,462 false positives. Tree: 0.54% recall, 9,138 false positives. | Generalization and false-alarm failure under this capture-day protocol. |
 | Same holdout, attack-enriched training | Logistic Regression: 99.59% recall, 404,123 false positives. Tree: 0.82% recall, 14,796 false positives. | The sampled training class mix alone did not solve transfer to Friday. |
+| Tuesday held out, Wednesday validation, attack-enriched training | Tree: 67.94% recall, 62.82% precision, 5,564 false positives (12.88 per 1,000 benign). | A more useful trade-off on Tuesday, but only 50.05% FTP-Patator recall; it does not repair Friday transfer. |
+| Thursday held out, Wednesday validation, attack-enriched training and a validation budget of 10 false positives per 1,000 benign | Tree: 39.90% validation recall at 9.81 false positives per 1,000 benign; Thursday test recall 82.63%, precision 2.99%, 59,323 false positives (129.88 per 1,000 benign). | Neither model met the 80% validation recall goal; the tree's validation alert budget did not transfer to Thursday. |
 
 The whole-day experiment retrains on capped samples from other source captures. It is not a score for the exact saved API artifact, and it does not establish live-network effectiveness. Friday also contains attack contexts absent from training. Explain that this project is a research and analyst workflow prototype, with documented failure cases. Do not present its output as a production IDS verdict.
 
