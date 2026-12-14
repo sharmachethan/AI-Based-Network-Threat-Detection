@@ -28,6 +28,15 @@ Open `http://127.0.0.1:8000/console/` in a browser. The responsive layout can be
 4. **Analyst workflow (2 minutes).** Open Incidents, select the recorded-alert incident, add an investigation note, change the status, save, and show the evidence and audit trail. Export CSV if useful. Status and notes are local analyst decisions, not an automated response.
 5. **Evaluation (1 minute).** Show the random-split metrics, exact feature overlap audit, and capture-day reports. Explain why the strong random-split tree score does not justify using it on new days.
 
+In Evaluation, open **Friday capture generalization** to show the per-label
+recall and false alerts per 1,000 benign flows. The Friday attack labels are
+absent from the training sample in this experiment; this does not establish
+real-world zero-day performance. In an incident, use **Download case JSON** to
+demonstrate a portable record of linked evidence and analyst audit history.
+The exhibit is regenerated from the saved reports with
+`.\.venv\Scripts\python.exe -m src.generalization_dossier` and adds no new
+classification measurement.
+
 The browser console and Streamlit pages share the same API and SQLite storage. Reset the local database only if you intentionally want a fresh demonstration; this would discard previous notes and history.
 
 ## Evidence to present

@@ -158,6 +158,15 @@ environment variable. GitHub Actions runs the same synthetic-model tests on Pyth
 See [demo and handover](docs/DEMO_AND_HANDOVER.md) for a guided presentation,
 measured results, limitations, and a local real-model inference benchmark.
 
+For a validated breakdown of **Friday capture generalization**, including
+source-label recall and false alerts per 1,000 benign flows, run
+`python -m src.generalization_dossier` and open the Evaluation view. The derived
+report is committed at `reports/generalization_dossier.json`; it does not run a
+new model experiment. See [generalization and final scope](docs/GENERALIZATION_AND_FINAL_SCOPE.md)
+for the evidence and the remaining research and deployment gates. Incident
+details also offer a downloadable local JSON case record with linked evidence
+and audit history.
+
 ## API Overview
 
 | Endpoint | Purpose |
@@ -173,6 +182,8 @@ measured results, limitations, and a local real-model inference benchmark.
 | `GET /incidents/export.csv` | Export up to 200 recent incident summaries |
 | `POST /events/ingest` | Import a small recorded Suricata EVE JSON-lines excerpt |
 | `GET /events` | List normalized recorded alert metadata |
+| `GET /incidents/{id}/export.json` | Download the local case record and audit history |
+| `GET /evaluation/generalization` | Validated breakdown derived from saved evaluation reports |
 
 Prediction requests must provide the expected model feature names and numeric values. Refer to the API documentation at `/docs` for the request schema.
 

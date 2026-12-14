@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "provenance": [
+    "model_comparison.json",
+    "error_audit.json",
+    "capture_holdout_friday_val_wednesday.json",
+    "capture_holdout_friday_val_wednesday_balanced.json"
+  ],
+  "protocol": "Friday capture-day test; Wednesday threshold validation; models retrained per training sample",
+  "random_split": {
+    "test_rows": 566149,
+    "exact_feature_overlap_rows": 24104,
+    "models": {
+      "logistic_regression": {
+        "attack_recall": 0.9367339436379776,
+        "attack_precision": 0.7308052827443409,
+        "attack_f1": 0.8210542861072362,
+        "false_positives": 38483
+      },
+      "hist_gradient_boosting": {
+        "attack_recall": 0.9489191152077038,
+        "attack_precision": 0.9981890892628085,
+        "attack_f1": 0.9729307341199616,
+        "false_positives": 192
+      }
+    }
+  },
+  "friday": {
+    "test_rows": 703245,
+    "test_class_counts": {
+      "benign": 414322,
+      "attack": 288923
+    },
+    "attack_source_labels_absent_from_training": [
+      "Bot",
+      "DDoS",
+      "PortScan"
+    ],
+    "experiments": [
+      {
+        "training_sampling": "uniform",
+        "training_class_counts": {
+          "benign": 59346,
+          "attack": 654
+        },
+        "models": {
+          "logistic_regression": {
+            "threshold": 1.0366208904540361e-55,
+            "attack_recall": 0.9942129910045236,
+            "attack_precision": 0.415876058507658,
+            "false_positives": 403462,
+            "false_negatives": 1672,
+            "false_positives_per_1000_benign": 973.7885026621806,
+            "source_labels": {
+              "BENIGN": {
+                "records": 414322,
+                "errors": 403462,
+                "recall": null,
+                "appeared_in_training": true
+              },
+              "Bot": {
+                "records": 1966,
+                "errors": 0,
+                "recall": 1.0,
+                "appeared_in_training": false
+              },
+              "DDoS": {
+                "records": 128027,
+                "errors": 1555,
+                "recall": 0.987854124520609,
+                "appeared_in_training": false
+              },
+              "PortScan": {
+                "records": 158930,
+                "errors": 117,
+                "recall": 0.9992638268420059,
+                "appeared_in_training": false
+              }
+            }
+          },
+          "hist_gradient_boosting": {
+            "threshold": 7.108384240548141e-05,
+            "attack_recall": 0.005378595681202258,
+            "attack_precision": 0.14534231200897868,
+            "false_positives": 9138,
+            "false_negatives": 287369,
+            "false_positives_per_1000_benign": 22.055309638397187,
+            "source_labels": {
+              "BENIGN": {
+                "records": 414322,
+                "errors": 9138,
+                "recall": null,
+                "appeared_in_training": true
+              },
+              "Bot": {
+                "records": 1966,
+                "errors": 1966,
+                "recall": 0.0,
+                "appeared_in_training": false
+              },
+              "DDoS": {
+                "records": 128027,
+                "errors": 128027,
+                "recall": 0.0,
+                "appeared_in_training": false
+              },
+              "PortScan": {
+                "records": 158930,
+                "errors": 157376,
+                "recall": 0.009777889636947083,
+                "appeared_in_training": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "training_sampling": "attack_enriched",
+        "training_class_counts": {
+          "benign": 50284,
+          "attack": 9716
+        },
+        "models": {
+          "logistic_regression": {
+            "threshold": 1.4662502520504995e-41,
+            "attack_recall": 0.9959262502466055,
+            "attack_precision": 0.41589665095559997,
+            "false_positives": 404123,
+            "false_negatives": 1177,
+            "false_positives_per_1000_benign": 975.3838801704954,
+            "source_labels": {
+              "BENIGN": {
+                "records": 414322,
+                "errors": 404123,
+                "recall": null,
+                "appeared_in_training": true
+              },
+              "Bot": {
+                "records": 1966,
+                "errors": 0,
+                "recall": 1.0,
+                "appeared_in_training": false
+              },
+              "DDoS": {
+                "records": 128027,
+                "errors": 1102,
+                "recall": 0.9913924406570489,
+                "appeared_in_training": false
+              },
+              "PortScan": {
+                "records": 158930,
+                "errors": 75,
+                "recall": 0.999528094129491,
+                "appeared_in_training": false
+              }
+            }
+          },
+          "hist_gradient_boosting": {
+            "threshold": 0.004516319693082552,
+            "attack_recall": 0.008234027751338592,
+            "attack_precision": 0.13851528384279477,
+            "false_positives": 14796,
+            "false_negatives": 286544,
+            "false_positives_per_1000_benign": 35.711354936498665,
+            "source_labels": {
+              "BENIGN": {
+                "records": 414322,
+                "errors": 14796,
+                "recall": null,
+                "appeared_in_training": true
+              },
+              "Bot": {
+                "records": 1966,
+                "errors": 1966,
+                "recall": 0.0,
+                "appeared_in_training": false
+              },
+              "DDoS": {
+                "records": 128027,
+                "errors": 128027,
+                "recall": 0.0,
+                "appeared_in_training": false
+              },
+              "PortScan": {
+                "records": 158930,
+                "errors": 156551,
+                "recall": 0.014968854212546404,
+                "appeared_in_training": false
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Derived from saved reports; no new fit, score, threshold selection or independent test.",
+    "Random-split and Friday models have different training conditions and must not be ranked as paired trials.",
+    "Absent source labels are dataset labels, not evidence of real-world zero-day detection.",
+    "The Friday capture is from the same overall dataset, not a new organization or live network."
+  ]
+}

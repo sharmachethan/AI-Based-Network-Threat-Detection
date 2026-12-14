@@ -8,7 +8,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
@@ -538,6 +538,21 @@ def incident_detail(incident_id: int):
     return result
 
 
+@app.get("/incidents/{incident_id}/export.json", tags=["Incidents"])
+def export_incident_case(incident_id: int):
+    """Export the stored case and audit history for an analyst handover."""
+    record = get_incident(incident_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Incident not found")
+    return JSONResponse(
+        {"format": "threat-desk-case-v1", "exported_at": datetime.now(timezone.utc).isoformat(),
+         "scope": "Local analyst record; evidence is not proof of an intrusion",
+         "incident": record},
+        headers={"Content-Disposition": f'attachment; filename="incident-{incident_id}.json"',
+                 "Cache-Control": "no-store"},
+    )
+
+
 @app.patch("/incidents/{incident_id}", tags=["Incidents"])
 def change_incident(incident_id: int, request: IncidentUpdate):
     if request.status not in INCIDENT_STATUSES:
@@ -580,6 +595,19 @@ def evaluation_summary():
                 continue
     return {"reports": result, "note": "Research evaluation; not a live deployment "
             "or evidence of reliable detection on unseen networks."}
+
+
+@app.get("/evaluation/generalization", tags=["Evaluation"])
+def generalization_dossier():
+    """Serve the checked, derived report; no model is fitted on an API request."""
+    path = ROOT / "reports" / "generalization_dossier.json"
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="Generalization dossier unavailable") from exc
+    if report.get("schema_version") != 1:
+        raise HTTPException(status_code=503, detail="Unsupported generalization dossier")
+    return report
 
 
 # Same-origin local console; mount after all API routes.

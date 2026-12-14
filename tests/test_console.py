@@ -40,3 +40,27 @@ def test_saved_evaluation_summary_exposes_protocol_distinction():
     assert "random_split" in data["reports"]
     assert "hist_gradient_boosting" in data["reports"]["random_split"]
     assert "not a live deployment" in data["note"]
+
+
+def test_generalization_exhibit_and_case_export(tmp_path, monkeypatch):
+    from src import database
+
+    dossier = client.get("/evaluation/generalization")
+    assert dossier.status_code == 200
+    assert dossier.json()["friday"]["attack_source_labels_absent_from_training"] == [
+        "Bot", "DDoS", "PortScan"]
+    assert "generalization-content" in client.get("/console/").text
+
+    monkeypatch.setattr(database, "DB_PATH", tmp_path / "case.db")
+    database.initialize_database()
+    record_id = database.save_prediction("test-flow", "attack", 1, .9, "high", "fixture",
+                                         "2026-10-19T10:00:00+00:00")
+    incident_id = database.correlate_prediction(record_id, "source:192.0.2.5",
+                                                "2026-10-19T10:00:00+00:00", "high")
+    database.update_incident(incident_id, "investigating", "Checked source")
+    exported = client.get(f"/incidents/{incident_id}/export.json")
+    assert exported.status_code == 200
+    assert exported.json()["format"] == "threat-desk-case-v1"
+    assert exported.json()["incident"]["audit"][0]["note"] == "Checked source"
+    assert exported.headers["cache-control"] == "no-store"
+    assert client.get("/incidents/9999/export.json").status_code == 404

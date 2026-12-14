@@ -109,6 +109,10 @@ async function loadIncident(id) {
     const header = element("div");
     header.append(element("span", "eyebrow", "INVESTIGATION RECORD"), element("h3", "", `Incident #${id}`),
       element("p", "meta", `${incident.correlation_key} · First seen ${formatDate(incident.first_seen)} · Last seen ${formatDate(incident.last_seen)}`));
+    const caseExport = element("a", "button secondary", "Download case JSON ↓");
+    caseExport.href = `/incidents/${id}/export.json`;
+    caseExport.download = `incident-${id}.json`;
+    header.append(caseExport);
     const form = element("form", "detail-form");
     const statusLabel = element("label", "", "ANALYST STATUS");
     const select = element("select");
@@ -217,6 +221,34 @@ async function loadEvaluation() {
     if (reports.exact_feature_overlap) sections.push(element("p", "muted",
       `${Number(reports.exact_feature_overlap.rows).toLocaleString()} test rows exactly match a training feature vector; distinct rows may still share capture context.`));
     replace(container, ...(sections.length ? sections : [element("p", "empty", "No evaluation reports found yet.")]));
+  } catch (error) { replace(container, element("p", "empty", error.message)); }
+  await loadGeneralization();
+}
+async function loadGeneralization() {
+  const container = $("#generalization-content");
+  replace(container, element("p", "muted", "Loading derived failure analysis…"));
+  try {
+    const data = await api("/evaluation/generalization");
+    const intro = element("p", "", `The Friday test has ${data.friday.test_rows.toLocaleString()} flows. ` +
+      `Its attack source labels (${data.friday.attack_source_labels_absent_from_training.join(", ")}) ` +
+      "were absent from this experiment's training sample. These are dataset labels, not proven real-world zero days.");
+    const rows = [];
+    const familyRows = [];
+    for (const experiment of data.friday.experiments) {
+      for (const [name, model] of Object.entries(experiment.models)) {
+        const modelLabel = name === "logistic_regression" ? "Logistic Regression" : "Gradient Boosting";
+        const sampleLabel = experiment.training_sampling === "uniform" ? "Uniform" : "Attack enriched";
+        rows.push([sampleLabel, modelLabel, percent(model.attack_recall),
+          model.false_positives.toLocaleString(), model.false_positives_per_1000_benign.toFixed(1)]);
+        familyRows.push([sampleLabel, modelLabel,
+          ...["Bot", "DDoS", "PortScan"].map((label) => percent(model.source_labels[label]?.recall))]);
+      }
+    }
+    const limit = element("p", "muted", data.limitations.join(" "));
+    replace(container, intro, element("h3", "", "Alert load on held-out Friday"),
+      table(["Training", "Model", "Attack recall", "False positives", "False positives / 1,000 benign"], rows),
+      element("h3", "", "Recall by Friday source label"),
+      table(["Training", "Model", "Bot", "DDoS", "PortScan"], familyRows), limit);
   } catch (error) { replace(container, element("p", "empty", error.message)); }
 }
 async function submitImport(form, fileInput, path, contentType) {
