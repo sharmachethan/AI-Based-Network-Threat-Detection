@@ -1,0 +1,2355 @@
+{
+  "reference_day": "wednesday",
+  "sampling": "Uniform sample of up to 4,000 labelled rows per source file; only sampled BENIGN rows are compared. Files have equal sample caps, so day summaries are not population weighted.",
+  "feature_count": 78,
+  "sources": [
+    {
+      "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "day": "friday",
+      "source_labelled_rows": 225745,
+      "sampled_rows": 4000,
+      "sampled_benign_rows": 1679
+    },
+    {
+      "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "day": "friday",
+      "source_labelled_rows": 286467,
+      "sampled_rows": 4000,
+      "sampled_benign_rows": 1777
+    },
+    {
+      "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "day": "friday",
+      "source_labelled_rows": 191033,
+      "sampled_rows": 4000,
+      "sampled_benign_rows": 3953
+    },
+    {
+      "file": "Monday-WorkingHours.pcap_ISCX.csv",
+      "day": "monday",
+      "source_labelled_rows": 529918,
+      "sampled_rows": 4000,
+      "sampled_benign_rows": 4000
+    },
+    {
+      "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "day": "thursday",
+      "source_labelled_rows": 288602,
+      "sampled_rows": 4000,
+      "sampled_benign_rows": 3999
+    },
+    {
+      "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "day": "thursday",
+      "source_labelled_rows": 170366,
+      "sampled_rows": 4000,
+      "sampled_benign_rows": 3938
+    },
+    {
+      "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "day": "tuesday",
+      "source_labelled_rows": 445909,
+      "sampled_rows": 4000,
+      "sampled_benign_rows": 3872
+    },
+    {
+      "file": "Wednesday-workingHours.pcap_ISCX.csv",
+      "day": "wednesday",
+      "source_labelled_rows": 692703,
+      "sampled_rows": 4000,
+      "sampled_benign_rows": 2573
+    }
+  ],
+  "days": {
+    "friday": {
+      "sampled_benign_rows": 7409,
+      "features": {
+        "Destination Port": {
+          "finite_fraction": 1.0,
+          "median": 80.0,
+          "iqr": 390.0
+        },
+        "Flow Duration": {
+          "finite_fraction": 1.0,
+          "median": 47432.0,
+          "iqr": 3997327.0
+        },
+        "Total Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 3.0
+        },
+        "Total Backward Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 3.0
+        },
+        "Total Length of Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 68.0,
+          "iqr": 249.0
+        },
+        "Total Length of Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 125.0,
+          "iqr": 306.0
+        },
+        "Fwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 41.0,
+          "iqr": 90.0
+        },
+        "Fwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 40.0
+        },
+        "Fwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 38.0,
+          "iqr": 43.38095238
+        },
+        "Fwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 23.27659769
+        },
+        "Bwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 81.0,
+          "iqr": 166.0
+        },
+        "Bwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 98.0
+        },
+        "Bwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 73.5,
+          "iqr": 142.5
+        },
+        "Bwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 4.041451884
+        },
+        "Flow Bytes/s": {
+          "finite_fraction": 0.9986502901876096,
+          "median": 4729.203117,
+          "iqr": 258949.44908275
+        },
+        "Flow Packets/s": {
+          "finite_fraction": 0.9986502901876096,
+          "median": 83.01166314,
+          "iqr": 18178.795599765
+        },
+        "Flow IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 17542.0,
+          "iqr": 374937.23806667
+        },
+        "Flow IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 224.0119044,
+          "iqr": 1099667.778
+        },
+        "Flow IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 34740.0,
+          "iqr": 3835692.0
+        },
+        "Flow IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 84.0
+        },
+        "Fwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 406238.0
+        },
+        "Fwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 87832.85434
+        },
+        "Fwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 35291.97858
+        },
+        "Fwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 228205.0
+        },
+        "Fwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 49.0
+        },
+        "Bwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 170050.0
+        },
+        "Bwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 29371.0
+        },
+        "Bwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 19474.08244
+        },
+        "Bwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 95206.0
+        },
+        "Bwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 18.0
+        },
+        "Fwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 64.0,
+          "iqr": 72.0
+        },
+        "Bwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 40.0,
+          "iqr": 80.0
+        },
+        "Fwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 41.73622705,
+          "iqr": 9660.284294327
+        },
+        "Bwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 19.80590216,
+          "iqr": 3636.126752029
+        },
+        "Min Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 40.0
+        },
+        "Max Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 100.0,
+          "iqr": 259.0
+        },
+        "Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 61.4,
+          "iqr": 97.0
+        },
+        "Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 31.17691454,
+          "iqr": 123.912519027
+        },
+        "Packet Length Variance": {
+          "finite_fraction": 1.0,
+          "median": 972.0,
+          "iqr": 16019.29673
+        },
+        "FIN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "SYN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "RST Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "PSH Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "ACK Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 1.0
+        },
+        "URG Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "CWE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "ECE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Down/Up Ratio": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 1.0
+        },
+        "Average Packet Size": {
+          "finite_fraction": 1.0,
+          "median": 78.16666667,
+          "iqr": 124.75
+        },
+        "Avg Fwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 38.0,
+          "iqr": 43.38095238
+        },
+        "Avg Bwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 73.5,
+          "iqr": 142.5
+        },
+        "Fwd Header Length.1": {
+          "finite_fraction": 1.0,
+          "median": 64.0,
+          "iqr": 72.0
+        },
+        "Fwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Subflow Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 3.0
+        },
+        "Subflow Fwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 68.0,
+          "iqr": 249.0
+        },
+        "Subflow Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 3.0
+        },
+        "Subflow Bwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 125.0,
+          "iqr": 306.0
+        },
+        "Init_Win_bytes_forward": {
+          "finite_fraction": 1.0,
+          "median": 118.0,
+          "iqr": 8193.0
+        },
+        "Init_Win_bytes_backward": {
+          "finite_fraction": 1.0,
+          "median": -1.0,
+          "iqr": 241.0
+        },
+        "act_data_pkt_fwd": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 3.0
+        },
+        "min_seg_size_forward": {
+          "finite_fraction": 1.0,
+          "median": 20.0,
+          "iqr": 12.0
+        },
+        "Active Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        }
+      }
+    },
+    "monday": {
+      "sampled_benign_rows": 4000,
+      "features": {
+        "Destination Port": {
+          "finite_fraction": 1.0,
+          "median": 80.0,
+          "iqr": 390.0
+        },
+        "Flow Duration": {
+          "finite_fraction": 1.0,
+          "median": 31092.0,
+          "iqr": 336662.25
+        },
+        "Total Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 2.0
+        },
+        "Total Backward Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 2.0
+        },
+        "Total Length of Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 66.0,
+          "iqr": 152.5
+        },
+        "Total Length of Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 132.0,
+          "iqr": 374.0
+        },
+        "Fwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 40.0,
+          "iqr": 62.0
+        },
+        "Fwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 39.0
+        },
+        "Fwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 37.0,
+          "iqr": 46.0
+        },
+        "Fwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 26.1629509039
+        },
+        "Bwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 85.5,
+          "iqr": 202.0
+        },
+        "Bwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 90.0
+        },
+        "Bwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 79.0,
+          "iqr": 156.0
+        },
+        "Bwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.7071067812
+        },
+        "Flow Bytes/s": {
+          "finite_fraction": 0.99975,
+          "median": 5449.5712076998,
+          "iqr": 266373.8392507792
+        },
+        "Flow Packets/s": {
+          "finite_fraction": 0.99975,
+          "median": 126.6744782595,
+          "iqr": 21600.368922517453
+        },
+        "Flow IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 10427.0,
+          "iqr": 71639.84090909096
+        },
+        "Flow IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 116.48309763099999,
+          "iqr": 53325.93882587672
+        },
+        "Flow IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 30764.5,
+          "iqr": 189288.25
+        },
+        "Flow IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 80.0
+        },
+        "Fwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 257097.75
+        },
+        "Fwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 39573.01666666665
+        },
+        "Fwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 20402.47307262005
+        },
+        "Fwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 99798.0
+        },
+        "Fwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 47.0
+        },
+        "Bwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 55449.0
+        },
+        "Bwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 9401.731336805551
+        },
+        "Bwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 34.766456347525
+        },
+        "Bwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 31476.75
+        },
+        "Bwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 4.0
+        },
+        "Fwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 64.0,
+          "iqr": 64.0
+        },
+        "Bwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 40.0,
+          "iqr": 60.0
+        },
+        "Fwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 64.36766813695,
+          "iqr": 11225.213155592626
+        },
+        "Bwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 30.7018634166,
+          "iqr": 5208.5208654782755
+        },
+        "Min Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 39.0
+        },
+        "Max Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 88.0,
+          "iqr": 232.0
+        },
+        "Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 58.36666666665,
+          "iqr": 91.3333333333
+        },
+        "Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 26.2906827602,
+          "iqr": 103.026029565625
+        },
+        "Packet Length Variance": {
+          "finite_fraction": 1.0,
+          "median": 691.2,
+          "iqr": 11119.10357142855
+        },
+        "FIN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "SYN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "RST Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "PSH Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "ACK Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 1.0
+        },
+        "URG Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "CWE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "ECE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Down/Up Ratio": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 1.0
+        },
+        "Average Packet Size": {
+          "finite_fraction": 1.0,
+          "median": 73.5,
+          "iqr": 113.635416666675
+        },
+        "Avg Fwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 37.0,
+          "iqr": 46.0
+        },
+        "Avg Bwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 79.0,
+          "iqr": 156.0
+        },
+        "Fwd Header Length.1": {
+          "finite_fraction": 1.0,
+          "median": 64.0,
+          "iqr": 64.0
+        },
+        "Fwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Subflow Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 2.0
+        },
+        "Subflow Fwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 66.0,
+          "iqr": 152.5
+        },
+        "Subflow Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 2.0
+        },
+        "Subflow Bwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 132.0,
+          "iqr": 374.0
+        },
+        "Init_Win_bytes_forward": {
+          "finite_fraction": 1.0,
+          "median": 116.0,
+          "iqr": 8193.0
+        },
+        "Init_Win_bytes_backward": {
+          "finite_fraction": 1.0,
+          "median": -1.0,
+          "iqr": 252.0
+        },
+        "act_data_pkt_fwd": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 2.0
+        },
+        "min_seg_size_forward": {
+          "finite_fraction": 1.0,
+          "median": 32.0,
+          "iqr": 12.0
+        },
+        "Active Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        }
+      }
+    },
+    "thursday": {
+      "sampled_benign_rows": 7937,
+      "features": {
+        "Destination Port": {
+          "finite_fraction": 1.0,
+          "median": 80.0,
+          "iqr": 1017.0
+        },
+        "Flow Duration": {
+          "finite_fraction": 1.0,
+          "median": 23748.0,
+          "iqr": 200661.0
+        },
+        "Total Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 1.0
+        },
+        "Total Backward Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 1.0
+        },
+        "Total Length of Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 62.0,
+          "iqr": 117.0
+        },
+        "Total Length of Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 112.0,
+          "iqr": 280.0
+        },
+        "Fwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 37.0,
+          "iqr": 49.0
+        },
+        "Fwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 38.0
+        },
+        "Fwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 33.66101695,
+          "iqr": 42.0
+        },
+        "Fwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 12.02081528
+        },
+        "Bwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 68.0,
+          "iqr": 159.0
+        },
+        "Bwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 88.0
+        },
+        "Bwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 63.0,
+          "iqr": 138.0
+        },
+        "Bwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Flow Bytes/s": {
+          "finite_fraction": 0.9993700390575785,
+          "median": 7566.582249,
+          "iqr": 332939.6795987
+        },
+        "Flow Packets/s": {
+          "finite_fraction": 0.9993700390575785,
+          "median": 167.31851175,
+          "iqr": 28147.2846287475
+        },
+        "Flow IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 7914.666667,
+          "iqr": 71930.08333333
+        },
+        "Flow IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 75.19530127,
+          "iqr": 47267.95077
+        },
+        "Flow IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 23636.0,
+          "iqr": 149393.0
+        },
+        "Flow IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 61.0
+        },
+        "Fwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 5.0,
+          "iqr": 63268.0
+        },
+        "Fwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 16486.5
+        },
+        "Fwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 16235.56478
+        },
+        "Fwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 38337.0
+        },
+        "Fwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 48.0
+        },
+        "Bwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 49.0
+        },
+        "Bwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 49.0
+        },
+        "Bwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 49.0
+        },
+        "Bwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 47.0
+        },
+        "Fwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 48.0,
+          "iqr": 40.0
+        },
+        "Bwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 40.0,
+          "iqr": 44.0
+        },
+        "Fwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 84.87883546,
+          "iqr": 15256.159806439999
+        },
+        "Bwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 25.91445638,
+          "iqr": 8695.462757137
+        },
+        "Min Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 38.0
+        },
+        "Max Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 72.0,
+          "iqr": 165.0
+        },
+        "Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 51.4,
+          "iqr": 79.33333333
+        },
+        "Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 18.86670032,
+          "iqr": 68.70468203
+        },
+        "Packet Length Variance": {
+          "finite_fraction": 1.0,
+          "median": 355.952381,
+          "iqr": 4720.333333
+        },
+        "FIN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "SYN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "RST Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "PSH Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 1.0
+        },
+        "ACK Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 1.0
+        },
+        "URG Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "CWE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "ECE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Down/Up Ratio": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 1.0
+        },
+        "Average Packet Size": {
+          "finite_fraction": 1.0,
+          "median": 65.5,
+          "iqr": 102.75
+        },
+        "Avg Fwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 33.66101695,
+          "iqr": 42.0
+        },
+        "Avg Bwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 63.0,
+          "iqr": 138.0
+        },
+        "Fwd Header Length.1": {
+          "finite_fraction": 1.0,
+          "median": 48.0,
+          "iqr": 40.0
+        },
+        "Fwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Subflow Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 1.0
+        },
+        "Subflow Fwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 62.0,
+          "iqr": 117.0
+        },
+        "Subflow Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 1.0
+        },
+        "Subflow Bwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 112.0,
+          "iqr": 280.0
+        },
+        "Init_Win_bytes_forward": {
+          "finite_fraction": 1.0,
+          "median": 251.0,
+          "iqr": 4365.0
+        },
+        "Init_Win_bytes_backward": {
+          "finite_fraction": 1.0,
+          "median": -1.0,
+          "iqr": 149.0
+        },
+        "act_data_pkt_fwd": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 2.0
+        },
+        "min_seg_size_forward": {
+          "finite_fraction": 1.0,
+          "median": 24.0,
+          "iqr": 12.0
+        },
+        "Active Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        }
+      }
+    },
+    "tuesday": {
+      "sampled_benign_rows": 3872,
+      "features": {
+        "Destination Port": {
+          "finite_fraction": 1.0,
+          "median": 80.0,
+          "iqr": 390.0
+        },
+        "Flow Duration": {
+          "finite_fraction": 1.0,
+          "median": 37517.5,
+          "iqr": 440120.75
+        },
+        "Total Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 3.0
+        },
+        "Total Backward Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 1.0
+        },
+        "Total Length of Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 68.0,
+          "iqr": 121.0
+        },
+        "Total Length of Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 144.0,
+          "iqr": 336.0
+        },
+        "Fwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 42.0,
+          "iqr": 35.0
+        },
+        "Fwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 42.0
+        },
+        "Fwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 38.0,
+          "iqr": 40.086309529999994
+        },
+        "Fwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 21.92031022
+        },
+        "Bwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 92.5,
+          "iqr": 181.25
+        },
+        "Bwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 100.0
+        },
+        "Bwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 87.0,
+          "iqr": 157.952381
+        },
+        "Bwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Flow Bytes/s": {
+          "finite_fraction": 0.99974173553719,
+          "median": 2783.112529,
+          "iqr": 22316.6202756225
+        },
+        "Flow Packets/s": {
+          "finite_fraction": 0.99974173553719,
+          "median": 86.78672163,
+          "iqr": 19402.46195898
+        },
+        "Flow IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 14277.578945000001,
+          "iqr": 100754.41664167
+        },
+        "Flow IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 122.08339815,
+          "iqr": 70725.035015
+        },
+        "Flow IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 31574.0,
+          "iqr": 268206.25
+        },
+        "Flow IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 97.0
+        },
+        "Fwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 239564.0
+        },
+        "Fwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 37031.19853
+        },
+        "Fwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 19998.7475425
+        },
+        "Fwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 115155.5
+        },
+        "Fwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 48.0
+        },
+        "Bwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 38650.25
+        },
+        "Bwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 3685.0257995
+        },
+        "Bwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 27748.0
+        },
+        "Bwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 10.0
+        },
+        "Fwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 64.0,
+          "iqr": 56.0
+        },
+        "Bwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 40.0,
+          "iqr": 44.0
+        },
+        "Fwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 51.250518189999994,
+          "iqr": 9954.73950575725
+        },
+        "Bwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 26.89987814,
+          "iqr": 5269.74581013525
+        },
+        "Min Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 42.0
+        },
+        "Max Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 95.0,
+          "iqr": 172.0
+        },
+        "Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 61.0,
+          "iqr": 85.3666666675
+        },
+        "Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 28.896361374999998,
+          "iqr": 82.0273995725
+        },
+        "Packet Length Variance": {
+          "finite_fraction": 1.0,
+          "median": 835.0,
+          "iqr": 6728.49999975
+        },
+        "FIN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "SYN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "RST Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "PSH Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "ACK Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 1.0
+        },
+        "URG Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "CWE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "ECE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Down/Up Ratio": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 1.0
+        },
+        "Average Packet Size": {
+          "finite_fraction": 1.0,
+          "median": 76.79166666500001,
+          "iqr": 110.41666667
+        },
+        "Avg Fwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 38.0,
+          "iqr": 40.086309529999994
+        },
+        "Avg Bwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 87.0,
+          "iqr": 157.952381
+        },
+        "Fwd Header Length.1": {
+          "finite_fraction": 1.0,
+          "median": 64.0,
+          "iqr": 56.0
+        },
+        "Fwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Subflow Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 3.0
+        },
+        "Subflow Fwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 68.0,
+          "iqr": 121.0
+        },
+        "Subflow Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 1.0
+        },
+        "Subflow Bwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 144.0,
+          "iqr": 336.0
+        },
+        "Init_Win_bytes_forward": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 8193.0
+        },
+        "Init_Win_bytes_backward": {
+          "finite_fraction": 1.0,
+          "median": -1.0,
+          "iqr": 233.0
+        },
+        "act_data_pkt_fwd": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 1.0
+        },
+        "min_seg_size_forward": {
+          "finite_fraction": 1.0,
+          "median": 20.0,
+          "iqr": 12.0
+        },
+        "Active Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        }
+      }
+    },
+    "wednesday": {
+      "sampled_benign_rows": 2573,
+      "features": {
+        "Destination Port": {
+          "finite_fraction": 1.0,
+          "median": 80.0,
+          "iqr": 390.0
+        },
+        "Flow Duration": {
+          "finite_fraction": 1.0,
+          "median": 30953.0,
+          "iqr": 1001605.0
+        },
+        "Total Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 2.0
+        },
+        "Total Backward Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 1.0
+        },
+        "Total Length of Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 68.0,
+          "iqr": 165.0
+        },
+        "Total Length of Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 141.0,
+          "iqr": 350.0
+        },
+        "Fwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 41.0,
+          "iqr": 52.0
+        },
+        "Fwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 40.0
+        },
+        "Fwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 38.0,
+          "iqr": 38.03174603
+        },
+        "Fwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 21.96132965
+        },
+        "Bwd Packet Length Max": {
+          "finite_fraction": 1.0,
+          "median": 89.0,
+          "iqr": 184.0
+        },
+        "Bwd Packet Length Min": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 97.0
+        },
+        "Bwd Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 79.5,
+          "iqr": 158.0
+        },
+        "Bwd Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Flow Bytes/s": {
+          "finite_fraction": 0.9984453944811504,
+          "median": 5530.352128,
+          "iqr": 374821.6876006
+        },
+        "Flow Packets/s": {
+          "finite_fraction": 0.9984453944811504,
+          "median": 103.3306927,
+          "iqr": 20090.829084834
+        },
+        "Flow IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 12561.41667,
+          "iqr": 149126.66666667
+        },
+        "Flow IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 119.223879,
+          "iqr": 145877.5432
+        },
+        "Flow IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 30661.0,
+          "iqr": 786514.0
+        },
+        "Flow IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 89.0
+        },
+        "Fwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 416802.0
+        },
+        "Fwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 65313.66667
+        },
+        "Fwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 28106.54424
+        },
+        "Fwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 4.0,
+          "iqr": 204698.0
+        },
+        "Fwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 48.0
+        },
+        "Bwd IAT Total": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 44090.0
+        },
+        "Bwd IAT Mean": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 10001.39024
+        },
+        "Bwd IAT Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd IAT Max": {
+          "finite_fraction": 1.0,
+          "median": 3.0,
+          "iqr": 33780.0
+        },
+        "Bwd IAT Min": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 4.0
+        },
+        "Fwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd PSH Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd URG Flags": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 64.0,
+          "iqr": 64.0
+        },
+        "Bwd Header Length": {
+          "finite_fraction": 1.0,
+          "median": 40.0,
+          "iqr": 60.0
+        },
+        "Fwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 61.3459297,
+          "iqr": 10412.052754296
+        },
+        "Bwd Packets/s": {
+          "finite_fraction": 1.0,
+          "median": 21.45968798,
+          "iqr": 5830.6866817810005
+        },
+        "Min Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 6.0,
+          "iqr": 40.0
+        },
+        "Max Packet Length": {
+          "finite_fraction": 1.0,
+          "median": 97.0,
+          "iqr": 211.0
+        },
+        "Packet Length Mean": {
+          "finite_fraction": 1.0,
+          "median": 60.8,
+          "iqr": 90.1944444
+        },
+        "Packet Length Std": {
+          "finite_fraction": 1.0,
+          "median": 29.57701811,
+          "iqr": 103.519563355
+        },
+        "Packet Length Variance": {
+          "finite_fraction": 1.0,
+          "median": 874.8,
+          "iqr": 11396.7
+        },
+        "FIN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "SYN Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "RST Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "PSH Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "ACK Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 1.0
+        },
+        "URG Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "CWE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "ECE Flag Count": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Down/Up Ratio": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 1.0
+        },
+        "Average Packet Size": {
+          "finite_fraction": 1.0,
+          "median": 77.51515152,
+          "iqr": 118.25
+        },
+        "Avg Fwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 38.0,
+          "iqr": 38.03174603
+        },
+        "Avg Bwd Segment Size": {
+          "finite_fraction": 1.0,
+          "median": 79.5,
+          "iqr": 158.0
+        },
+        "Fwd Header Length.1": {
+          "finite_fraction": 1.0,
+          "median": 64.0,
+          "iqr": 64.0
+        },
+        "Fwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Fwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bytes/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Packets/Bulk": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Bwd Avg Bulk Rate": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Subflow Fwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 2.0
+        },
+        "Subflow Fwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 68.0,
+          "iqr": 165.0
+        },
+        "Subflow Bwd Packets": {
+          "finite_fraction": 1.0,
+          "median": 2.0,
+          "iqr": 1.0
+        },
+        "Subflow Bwd Bytes": {
+          "finite_fraction": 1.0,
+          "median": 141.0,
+          "iqr": 350.0
+        },
+        "Init_Win_bytes_forward": {
+          "finite_fraction": 1.0,
+          "median": 60.0,
+          "iqr": 8193.0
+        },
+        "Init_Win_bytes_backward": {
+          "finite_fraction": 1.0,
+          "median": -1.0,
+          "iqr": 230.0
+        },
+        "act_data_pkt_fwd": {
+          "finite_fraction": 1.0,
+          "median": 1.0,
+          "iqr": 3.0
+        },
+        "min_seg_size_forward": {
+          "finite_fraction": 1.0,
+          "median": 20.0,
+          "iqr": 12.0
+        },
+        "Active Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Active Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Mean": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Std": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Max": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        },
+        "Idle Min": {
+          "finite_fraction": 1.0,
+          "median": 0.0,
+          "iqr": 0.0
+        }
+      }
+    }
+  },
+  "top_median_shifts": {
+    "friday": [
+      {
+        "feature": "Total Length of Bwd Packets",
+        "median_shift_in_reference_iqr": 0.045714285714285714,
+        "median_delta": -16.0
+      },
+      {
+        "feature": "Subflow Bwd Bytes",
+        "median_shift_in_reference_iqr": 0.045714285714285714,
+        "median_delta": -16.0
+      },
+      {
+        "feature": "Bwd Packet Length Max",
+        "median_shift_in_reference_iqr": 0.043478260869565216,
+        "median_delta": -8.0
+      },
+      {
+        "feature": "Bwd Packet Length Mean",
+        "median_shift_in_reference_iqr": 0.0379746835443038,
+        "median_delta": -6.0
+      },
+      {
+        "feature": "Avg Bwd Segment Size",
+        "median_shift_in_reference_iqr": 0.0379746835443038,
+        "median_delta": -6.0
+      },
+      {
+        "feature": "Flow IAT Mean",
+        "median_shift_in_reference_iqr": 0.03339834143233865,
+        "median_delta": 4980.5833299999995
+      },
+      {
+        "feature": "Flow Duration",
+        "median_shift_in_reference_iqr": 0.016452593587292397,
+        "median_delta": 16479.0
+      },
+      {
+        "feature": "Packet Length Std",
+        "median_shift_in_reference_iqr": 0.015455015246861766,
+        "median_delta": 1.5998964299999976
+      },
+      {
+        "feature": "Max Packet Length",
+        "median_shift_in_reference_iqr": 0.014218009478672985,
+        "median_delta": 3.0
+      },
+      {
+        "feature": "Packet Length Variance",
+        "median_shift_in_reference_iqr": 0.008528784648187637,
+        "median_delta": 97.20000000000005
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "median_shift_in_reference_iqr": 0.007079213963139265,
+        "median_delta": 58.0
+      },
+      {
+        "feature": "Packet Length Mean",
+        "median_shift_in_reference_iqr": 0.006652294428901671,
+        "median_delta": 0.6000000000000014
+      },
+      {
+        "feature": "Average Packet Size",
+        "median_shift_in_reference_iqr": 0.00550964186046507,
+        "median_delta": 0.6515151499999945
+      },
+      {
+        "feature": "Flow IAT Max",
+        "median_shift_in_reference_iqr": 0.005186175961267059,
+        "median_delta": 4079.0
+      },
+      {
+        "feature": "Flow Bytes/s",
+        "median_shift_in_reference_iqr": 0.002137413702308719,
+        "median_delta": -801.1490110000004
+      }
+    ],
+    "monday": [
+      {
+        "feature": "min_seg_size_forward",
+        "median_shift_in_reference_iqr": 1.0,
+        "median_delta": 12.0
+      },
+      {
+        "feature": "Bwd IAT Min",
+        "median_shift_in_reference_iqr": 0.25,
+        "median_delta": -1.0
+      },
+      {
+        "feature": "Max Packet Length",
+        "median_shift_in_reference_iqr": 0.04265402843601896,
+        "median_delta": -9.0
+      },
+      {
+        "feature": "Average Packet Size",
+        "median_shift_in_reference_iqr": 0.03395476972515859,
+        "median_delta": -4.015151520000003
+      },
+      {
+        "feature": "Packet Length Std",
+        "median_shift_in_reference_iqr": 0.03174603179623314,
+        "median_delta": -3.2863353498000016
+      },
+      {
+        "feature": "Packet Length Mean",
+        "median_shift_in_reference_iqr": 0.026978749628508155,
+        "median_delta": -2.4333333333499994
+      },
+      {
+        "feature": "Fwd Packet Length Mean",
+        "median_shift_in_reference_iqr": 0.026293823039604473,
+        "median_delta": -1.0
+      },
+      {
+        "feature": "Avg Fwd Segment Size",
+        "median_shift_in_reference_iqr": 0.026293823039604473,
+        "median_delta": -1.0
+      },
+      {
+        "feature": "Total Length of Bwd Packets",
+        "median_shift_in_reference_iqr": 0.025714285714285714,
+        "median_delta": -9.0
+      },
+      {
+        "feature": "Subflow Bwd Bytes",
+        "median_shift_in_reference_iqr": 0.025714285714285714,
+        "median_delta": -9.0
+      },
+      {
+        "feature": "Fwd Packet Length Max",
+        "median_shift_in_reference_iqr": 0.019230769230769232,
+        "median_delta": -1.0
+      },
+      {
+        "feature": "Bwd Packet Length Max",
+        "median_shift_in_reference_iqr": 0.019021739130434784,
+        "median_delta": -3.5
+      },
+      {
+        "feature": "Packet Length Variance",
+        "median_shift_in_reference_iqr": 0.016109926557687743,
+        "median_delta": -183.5999999999999
+      },
+      {
+        "feature": "Flow IAT Mean",
+        "median_shift_in_reference_iqr": 0.014312776632839775,
+        "median_delta": -2134.4166700000005
+      },
+      {
+        "feature": "Total Length of Fwd Packets",
+        "median_shift_in_reference_iqr": 0.012121212121212121,
+        "median_delta": -2.0
+      }
+    ],
+    "thursday": [
+      {
+        "feature": "min_seg_size_forward",
+        "median_shift_in_reference_iqr": 0.3333333333333333,
+        "median_delta": 4.0
+      },
+      {
+        "feature": "Bwd IAT Min",
+        "median_shift_in_reference_iqr": 0.25,
+        "median_delta": -1.0
+      },
+      {
+        "feature": "Fwd Header Length",
+        "median_shift_in_reference_iqr": 0.25,
+        "median_delta": -16.0
+      },
+      {
+        "feature": "Fwd Header Length.1",
+        "median_shift_in_reference_iqr": 0.25,
+        "median_delta": -16.0
+      },
+      {
+        "feature": "Max Packet Length",
+        "median_shift_in_reference_iqr": 0.11848341232227488,
+        "median_delta": -25.0
+      },
+      {
+        "feature": "Bwd Packet Length Max",
+        "median_shift_in_reference_iqr": 0.11413043478260869,
+        "median_delta": -21.0
+      },
+      {
+        "feature": "Fwd Packet Length Mean",
+        "median_shift_in_reference_iqr": 0.11408845248854337,
+        "median_delta": -4.338983050000003
+      },
+      {
+        "feature": "Avg Fwd Segment Size",
+        "median_shift_in_reference_iqr": 0.11408845248854337,
+        "median_delta": -4.338983050000003
+      },
+      {
+        "feature": "Bwd Packet Length Mean",
+        "median_shift_in_reference_iqr": 0.10443037974683544,
+        "median_delta": -16.5
+      },
+      {
+        "feature": "Avg Bwd Segment Size",
+        "median_shift_in_reference_iqr": 0.10443037974683544,
+        "median_delta": -16.5
+      },
+      {
+        "feature": "Packet Length Mean",
+        "median_shift_in_reference_iqr": 0.10421927938612591,
+        "median_delta": -9.399999999999999
+      },
+      {
+        "feature": "Packet Length Std",
+        "median_shift_in_reference_iqr": 0.10346177517452494,
+        "median_delta": -10.710317790000001
+      },
+      {
+        "feature": "Average Packet Size",
+        "median_shift_in_reference_iqr": 0.10160804668076112,
+        "median_delta": -12.015151520000003
+      },
+      {
+        "feature": "Total Length of Bwd Packets",
+        "median_shift_in_reference_iqr": 0.08285714285714285,
+        "median_delta": -29.0
+      },
+      {
+        "feature": "Subflow Bwd Bytes",
+        "median_shift_in_reference_iqr": 0.08285714285714285,
+        "median_delta": -29.0
+      }
+    ],
+    "tuesday": [
+      {
+        "feature": "Fwd Packet Length Min",
+        "median_shift_in_reference_iqr": 0.15,
+        "median_delta": -6.0
+      },
+      {
+        "feature": "Min Packet Length",
+        "median_shift_in_reference_iqr": 0.15,
+        "median_delta": -6.0
+      },
+      {
+        "feature": "Bwd Packet Length Min",
+        "median_shift_in_reference_iqr": 0.061855670103092786,
+        "median_delta": -6.0
+      },
+      {
+        "feature": "Bwd Packet Length Mean",
+        "median_shift_in_reference_iqr": 0.04746835443037975,
+        "median_delta": 7.5
+      },
+      {
+        "feature": "Avg Bwd Segment Size",
+        "median_shift_in_reference_iqr": 0.04746835443037975,
+        "median_delta": 7.5
+      },
+      {
+        "feature": "Fwd Packet Length Max",
+        "median_shift_in_reference_iqr": 0.019230769230769232,
+        "median_delta": 1.0
+      },
+      {
+        "feature": "Bwd Packet Length Max",
+        "median_shift_in_reference_iqr": 0.019021739130434784,
+        "median_delta": 3.5
+      },
+      {
+        "feature": "Flow IAT Mean",
+        "median_shift_in_reference_iqr": 0.011508084458402,
+        "median_delta": 1716.1622750000006
+      },
+      {
+        "feature": "Max Packet Length",
+        "median_shift_in_reference_iqr": 0.009478672985781991,
+        "median_delta": -2.0
+      },
+      {
+        "feature": "Total Length of Bwd Packets",
+        "median_shift_in_reference_iqr": 0.008571428571428572,
+        "median_delta": 3.0
+      },
+      {
+        "feature": "Subflow Bwd Bytes",
+        "median_shift_in_reference_iqr": 0.008571428571428572,
+        "median_delta": 3.0
+      },
+      {
+        "feature": "Flow Bytes/s",
+        "median_shift_in_reference_iqr": 0.007329457419036504,
+        "median_delta": -2747.2395990000005
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "median_shift_in_reference_iqr": 0.007323324789454412,
+        "median_delta": -60.0
+      },
+      {
+        "feature": "Packet Length Std",
+        "median_shift_in_reference_iqr": 0.0065751507535423475,
+        "median_delta": -0.680656735000003
+      },
+      {
+        "feature": "Flow Duration",
+        "median_shift_in_reference_iqr": 0.006553980860718547,
+        "median_delta": 6564.5
+      }
+    ]
+  },
+  "limitations": [
+    "Descriptive within-dataset analysis; it does not identify a cause.",
+    "The audit uses test-day labels after evaluation and must not tune a model or threshold for those held-out tests.",
+    "Zero-IQR Wednesday features are excluded from the shift ranking but remain in the per-day feature summaries."
+  ]
+}
