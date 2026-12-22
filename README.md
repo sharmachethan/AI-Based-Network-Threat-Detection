@@ -381,3 +381,42 @@ the earlier failure; it cannot make unseen attack families appear in training.
 ## Disclaimer
 
 This is a machine-learning research and demonstration project. It does not replace a production intrusion detection system, network monitoring controls, or security analyst review.
+
+## Offline ML Drift Monitoring
+
+Threat Desk includes an offline feature-distribution monitoring module
+using Population Stability Index (PSI).
+
+### Capabilities
+
+- Fixed-reference PSI monitoring across 78 network-flow features.
+- Training-only reference reconstruction and statistical validation.
+- Feature-specific quantile and zero-heavy binning strategies.
+- Novel-value monitoring for constant features.
+- Missing-value and out-of-range diagnostics.
+- Controlled distribution-shift experiments.
+- Reproducible batch-size and smoothing sensitivity analysis.
+- Automated regression tests and visualization utilities.
+
+### Experimental results
+
+| Metric | Result |
+|---|---:|
+| Reference training observations | 80,000 |
+| Calibration observations | 10,000 |
+| Reserved evaluation observations | 10,000 |
+| PSI-scored features | 70 |
+| Constant features monitored separately | 8 |
+| Passing project tests | 87 |
+
+At smoothing 0.5, increasing the monitoring batch size from
+1,000 to 5,000 observations reduced mean baseline PSI by
+approximately 83.8% in the exploratory calibration experiment.
+
+The monitoring implementation remains offline. Production alert
+thresholds and independent operational validation are pending.
+
+### Documentation
+
+[Technical methodology, experimental results and reproduction instructions](docs/THREAT_DESK_STAGE3_PSI.md)
+
