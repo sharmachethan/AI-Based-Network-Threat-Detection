@@ -276,7 +276,7 @@ def main():
 
             st.dataframe(
                 display_df,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -380,7 +380,7 @@ def main():
 
                         st.dataframe(
                             feature_df,
-                            use_container_width=True,
+                            width="stretch",
                             hide_index=True,
                         )
 
@@ -423,4 +423,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    pages = [st.Page(main, title="Dashboard", default=True)]
+
+    for path in sorted((ROOT / "src" / "pages").glob("*.py")):
+        if not path.name.startswith("_"):
+            pages.append(st.Page(str(path)))
+
+    st.navigation(pages).run()
