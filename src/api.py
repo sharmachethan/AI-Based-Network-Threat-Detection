@@ -611,4 +611,7 @@ def generalization_dossier():
 
 
 # Same-origin local console; mount after all API routes.
+from src.drift_api import router as drift_router
+app.include_router(drift_router)
+
 app.mount("/console", StaticFiles(directory=ROOT / "web", html=True), name="console")
