@@ -2,23 +2,34 @@
 
 ## Before the demonstration
 
-Use the local Windows project directory with its original `models/logistic_regression_baseline.joblib` and data files. From PowerShell:
+Follow the [Windows setup guide](LOCAL_LAUNCH.md) first. You need the Python 3.12 environment, trusted evaluated model and matching frozen PSI reference. Run these commands from the project root in PowerShell.
 
 ```powershell
-cd C:\Projects\NetworkThreatDetection
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m src.create_batch_demo --count 20
+.\Start-ThreatDesk.ps1 -CheckOnly
 ```
 
-The tests use a temporary synthetic model for application behavior. They do not measure the real classifier's accuracy. The demo generator reads locally stored historical flow features. If a report or demo CSV is already present, reuse it or deliberately rename it before regenerating. Keep `data/`, the model artifact, and local SQLite database out of Git.
+The tests use a synthetic model. Preflight checks the local artifacts and ports. Resolve any failure before starting the demo.
 
-Start the API in one PowerShell terminal:
+For the optional flow import, reuse `data/batch_demo.csv`. If it is missing and you have the original `data/binary_network_flows.csv`, run `.\.venv\Scripts\python.exe -m src.create_batch_demo --count 20`. Skip flow import if neither file is available. Keep local data, databases and model files outside version control.
+
+## Launch all three interfaces
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+.\Start-ThreatDesk.ps1 -Demo
 ```
 
-Open `http://127.0.0.1:8000/console/` in a browser. The responsive layout can be shown at phone width with browser device emulation. The service is local and has no authentication. Start the optional Streamlit pages in another terminal with `.\.venv\Scripts\python.exe -m streamlit run src/dashboard.py`.
+Keep this terminal open. The launcher starts both services on loopback. If the browser skips a tab, use the links below. Swagger UI may require internet access for its browser assets.
+
+| Tab | What to show |
+| --- | --- |
+| [Dashboard](http://127.0.0.1:8501) | In Drift Monitor, compare Synthetic baseline with Synthetic shift. In Drift History, choose Illustration to compare runs without saving data. |
+| [Analyst console](http://127.0.0.1:8000/console/) | Check the API connection and open the incident queue. Existing records remain visible. |
+| [Swagger UI](http://127.0.0.1:8000/docs) | Expand `GET /health`, select **Try it out**, then **Execute**. Check for HTTP 200. |
+
+PSI measures changes in feature distributions. A high value alone cannot establish an attack or a loss in classifier accuracy. Imports can write local records, so use the illustration for a read-only walkthrough.
+
+After the demo, press Ctrl+C once in the launcher terminal. Wait for shutdown and run `.\Start-ThreatDesk.ps1 -CheckOnly` again to confirm both ports are free.
 
 ## Eight-minute guided demo
 
