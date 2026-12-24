@@ -6,6 +6,7 @@ From the repository root in PowerShell, run `.\Start-ThreatDesk.ps1`. The script
 |---|---|
 | `.\Start-ThreatDesk.ps1 -CheckOnly` | Check installed versions, pip consistency, files, reference and ports without starting a server |
 | `.\Start-ThreatDesk.ps1` | Start the API and dashboard, then request a browser tab |
+| `.\Start-ThreatDesk.ps1 -Demo` | Request dashboard, console and Swagger UI in separate browser tabs |
 | `.\Start-ThreatDesk.ps1 -NoBrowser` | Start both services without opening a tab |
 | `.\.venv\Scripts\python.exe -m src.launch_threatdesk` | Equivalent Python entry point if PowerShell scripts are disabled |
 
@@ -31,3 +32,20 @@ Restore the trusted evaluated copies of `models/logistic_regression_baseline.job
 4. Press Ctrl+C in the launcher terminal. Run the preflight check again.
 
 Both servers bind to loopback. This is for a local demonstration. Startup probes confirm API health, console availability and Streamlit server readiness. Check the visible pages separately. Existing database records are retained. No traffic sample is needed to start the services.
+
+## Faculty demonstration
+
+Run `.\Start-ThreatDesk.ps1 -Demo` or `.\.venv\Scripts\python.exe -m src.launch_threatdesk --demo`.
+The launcher checks the Swagger page and OpenAPI document before requesting all three tabs.
+Browser settings determine tab placement. If a page does not appear, open its printed URL.
+The Swagger UI may need internet access for its browser assets even when the API runs locally.
+Check it on the presentation network. -CheckOnly starts no services. -NoBrowser suppresses
+all browser requests, including in demo mode. Close old tabs yourself between demonstrations.
+
+## Clean installation
+
+Use `python tools/verify_clean_install.py` from the repository root **after committing**.
+It clones the current local Git commit without working files into a temporary directory,
+creates an isolated Python 3.12 environment, installs requirements, runs pip check and pytest,
+and removes that temporary copy. The check needs Git and package index access. It does not
+start the real services, read local model files or measure classifier performance.

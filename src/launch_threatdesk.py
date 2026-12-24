@@ -126,7 +126,20 @@ def shutdown(children):
                 p.wait()
 
 
-def run(no_browser=False):
+def open_interfaces(demo=False, no_browser=False):
+    if no_browser:
+        return
+    urls = (UI, API + "/console/", API + "/docs") if demo else (UI,)
+    for url in urls:
+        try:
+            opened = webbrowser.open_new_tab(url) if demo else webbrowser.open(url)
+        except (OSError, webbrowser.Error):
+            opened = False
+        if not opened:
+            print(f"Open manually: {url}")
+
+
+def run(no_browser=False, demo=False):
     children = []
     env = dict(os.environ, NETWORK_MODEL_PATH=str(ROOT/MODEL), PYTHONUNBUFFERED="1")
     def start(name, args):
@@ -145,14 +158,12 @@ def run(no_browser=False):
                             "--browser.gatherUsageStats", "false"])
         wait_ready(children, UI+"/_stcore/health", "ui")
         wait_ready(children, API+"/health", "api")
+        if demo:
+            wait_ready(children, API+"/docs", "page")
+            wait_ready(children, API+"/openapi.json", "page")
         print(f"Dashboard  {UI}\nConsole    {API}/console/\nAPI docs   {API}/docs"
               "\nKeep this terminal open. Press Ctrl+C once to stop both services.", flush=True)
-        if not no_browser:
-            try:
-                if not webbrowser.open(UI):
-                    print("Open the dashboard URL manually.")
-            except (OSError, webbrowser.Error):
-                print("Open the dashboard URL manually.")
+        open_interfaces(demo=demo, no_browser=no_browser)
         while True:
             check_alive(children)
             time.sleep(.5)
@@ -164,6 +175,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--demo", action="store_true", help="Request dashboard, console and Swagger tabs")
     args = parser.parse_args()
     if sys.version_info[:2] != (3,12):
         raise RuntimeError("Use the project Python 3.12 environment.")
@@ -173,7 +185,7 @@ def main():
         free_port(port)
     print("Preflight passed. Dependencies, model, PSI reference and ports are ready.", flush=True)
     if not args.check:
-        run(args.no_browser)
+        run(no_browser=args.no_browser, demo=args.demo)
 
 
 if __name__ == "__main__":

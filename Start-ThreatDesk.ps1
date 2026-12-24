@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$CheckOnly, [switch]$NoBrowser)
+param([switch]$CheckOnly, [switch]$NoBrowser, [switch]$Demo)
 $ErrorActionPreference = 'Stop'
 $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
@@ -8,6 +8,7 @@ if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
 $flags = @()
 if ($CheckOnly) { $flags += '--check' }
 if ($NoBrowser) { $flags += '--no-browser' }
+if ($Demo) { $flags += '--demo' }
 Push-Location -LiteralPath $PSScriptRoot
 try {
     & $python -m src.launch_threatdesk @flags

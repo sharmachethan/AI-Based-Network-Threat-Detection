@@ -92,6 +92,17 @@ These inputs are kept locally. A clean checkout alone cannot reproduce the measu
 
 ## Run the Application
 
+On Windows with the evaluated model and reference in place, use **one** of these commands from the project root. The launcher starts both services. Press Ctrl+C once to stop them.
+
+```powershell
+.\Start-ThreatDesk.ps1          # Dashboard
+.\Start-ThreatDesk.ps1 -Demo    # Dashboard, analyst console and Swagger UI
+```
+
+See the [launcher and clean installation guide](docs/LOCAL_LAUNCH.md) for preflight checks and browser options.
+
+### Manual startup
+
 Start the FastAPI service in one terminal:
 
 ```powershell

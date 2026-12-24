@@ -89,3 +89,49 @@ def test_health_body(monkeypatch):
         return r
     monkeypatch.setattr(app.HTTP,"open",response)
     assert not app.ready(app.API+"/health","api")
+
+
+def test_default_dashboard_only(monkeypatch):
+    browser = Mock()
+    monkeypatch.setattr(app, "webbrowser", browser)
+    app.open_interfaces()
+    browser.open.assert_called_once_with(app.UI)
+    browser.open_new_tab.assert_not_called()
+
+
+def test_three_tabs(monkeypatch):
+    browser = Mock()
+    monkeypatch.setattr(app, "webbrowser", browser)
+    app.open_interfaces(demo=True)
+    assert [c.args[0] for c in browser.open_new_tab.call_args_list] == [
+        app.UI, app.API + "/console/", app.API + "/docs"]
+    browser.open.assert_not_called()
+
+
+def test_demo_no_browser(monkeypatch):
+    browser = Mock()
+    monkeypatch.setattr(app, "webbrowser", browser)
+    app.open_interfaces(demo=True, no_browser=True)
+    assert not browser.mock_calls
+
+
+def test_continue_after_browser_failure(monkeypatch, capsys):
+    tabs = Mock(side_effect=[OSError("unavailable"), False, True])
+    monkeypatch.setattr(app.webbrowser, "open_new_tab", tabs)
+    app.open_interfaces(demo=True)
+    assert tabs.call_count == 3
+    output = capsys.readouterr().out
+    assert app.UI in output and "/console/" in output and "/docs" not in output
+
+
+def test_demo_waits_for_swagger(monkeypatch):
+    checks = []
+    monkeypatch.setattr(app.subprocess, "Popen", Mock())
+    monkeypatch.setattr(app, "shutdown", Mock())
+    monkeypatch.setattr(app, "wait_ready", lambda _, url, kind: checks.append(url))
+    launch = Mock(side_effect=KeyboardInterrupt)
+    monkeypatch.setattr(app, "open_interfaces", launch)
+    with pytest.raises(KeyboardInterrupt):
+        app.run(demo=True)
+    assert checks[-2:] == [app.API + "/docs", app.API + "/openapi.json"]
+    launch.assert_called_once_with(demo=True, no_browser=False)
