@@ -5,6 +5,8 @@
 **Runtime:** 219.04 seconds
 **Validation:** operator reports 87 tests passing, including seven correction tests
 
+**How to read this milestone.** The counts and unused partition described below refer to the calibration run on 22 December 2026. The [paired shifts](PAIRED_SHIFTS.md) and [reserved evaluation](EVALUATION_RESULTS.md) document subsequent work. The 10,000 rows reserved for drift had already been scored during classifier validation.
+
 ## Executive summary
 
 Stage 3 evaluates fixed-reference Population Stability Index (PSI) monitoring under different batch sizes, additive pseudocounts, and controlled synthetic perturbations. The runner read the saved model and frozen reference specification without modifying either. It used the calibration half for scoring and reserved the other 10,000 rows for future evaluation. The application and database were unchanged.
@@ -151,9 +153,9 @@ Controlled perturbations use fixed `alpha = 0.5`; the batch/smoothing sensitivit
 
 The execution transcript confirms matplotlib was initially absent (`ModuleNotFoundError`), then installed as 3.11.2. The separate plotting utility subsequently created PNGs from existing CSVs without rerunning the experiment. This was a missing optional dependency, not a failure of the PSI calculations.
 
-Use the project environment at the repository root. The run requires the original data/training_sample.csv in its original row order and the matching trusted models/logistic_regression_baseline.joblib. Install the project requirements and optionally matplotlib (tested with 3.11.2) for plots. The local sample and generated reports are excluded from this change. A fresh checkout alone cannot reproduce the measurements.
+Use the project environment at the repository root. The run requires the original data/training_sample.csv in its original row order and the matching trusted models/logistic_regression_baseline.joblib. The current requirements include Matplotlib 3.11.2 for plots. The local sample and generated reports are excluded from this change. A fresh checkout alone cannot reproduce the measurements.
 
-Generate missing references only when using the matching inputs. Reuse existing files only after verifying their provenance. Choose an unused output folder for each run.
+For the launcher, restore the original frozen reference as described in [local setup](LOCAL_LAUNCH.md). Regeneration can change its file hash. Use the commands below only in a separate experimental checkout with matching inputs. Reuse existing files only after verifying their provenance. Choose an unused output folder for each run.
 
 ```powershell
 if (!(Test-Path .\reports\reference_profile_training_v1.json)) {
@@ -173,17 +175,32 @@ python -m pytest -q
 
 python -m src.stage3_psi_experiments `
   --spec .\reports\psi_reference_training_v1.json `
-  --output-dir .\reports\stage3_psi_reproduction `
+  --output-dir .\reports\stage3_psi_v2_reproduction `
   --seed 20261222 `
   --repetitions 30 `
   --batch-sizes 1000 5000 `
   --smoothing 0.1 0.5 1.0
 
 python -m src.plot_stage3_reports `
-  --reports-dir .\reports\stage3_psi_reproduction
+  --reports-dir .\reports\stage3_psi_v2_reproduction
 ```
 
 Use a new output directory for each run; nonempty output directories are protected from overwrite. Exact results may vary with dependency versions or code revision.
+
+### Reading the calibration outputs
+
+The command above selects 1,000 and 5,000 rows per batch. The runner defaults also include 100, 500 and 10,000. It reuses the same sampled rows across smoothing settings. Repetitions can overlap, so their percentiles describe resampling variation.
+
+| Output | What to check |
+| --- | --- |
+| `experiment_config.json` | Run settings, input identity and partition details |
+| `per_repetition_scores.csv` | Individual feature scores for each sample and smoothing setting |
+| `per_feature_summary.csv` | Variation across repetitions for each feature |
+| `aggregate_summary.csv` | Overall comparisons across settings |
+| `per_repetition_max_feature.csv` | Largest feature score per repetition, useful when reviewing many features together |
+| `controlled_shift_results.csv` | Responses to controlled perturbations, including missingness and out-of-range values |
+
+These diagnostics do not establish an operational alert threshold.
 
 ## 8. Failed approaches and corrections
 

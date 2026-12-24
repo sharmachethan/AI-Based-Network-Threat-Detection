@@ -11,7 +11,7 @@ Threat Desk is a local analyst workstation for CIC-IDS2017 network flows. A logi
 | Original random test, 566,149 flows | 93.67% attack recall, 73.08% precision | Related flows may cross the random split |
 | Internal recheck, 10,000 flows | 92.00% accuracy, 677 false alarms, 123 missed attacks | Previously scored during baseline validation |
 | Reserved drift evaluation, 10 batches | Largest feature PSI 0.032246 | Descriptive comparison with fixed training bins |
-| [GitHub Actions run 10](https://github.com/sharmachethan/AI-Based-Network-Threat-Detection/actions/runs/51540644292) | 123 tests passed on Python 3.12 | Software checks using synthetic fixtures |
+| [GitHub Actions run 13](https://github.com/sharmachethan/AI-Based-Network-Threat-Detection/actions/runs/51561444635) | 138 tests passed on Python 3.12 at `39eb3c4` | Software checks using synthetic fixtures |
 
 Capture-day results varied sharply. Review the [generalization study](docs/GENERALIZATION_AND_FINAL_SCOPE.md) before interpreting random-split scores as evidence for deployment.
 
@@ -170,7 +170,11 @@ Detailed results are available in the `reports/` directory.
 
 ## Run Tests
 
-Run the automated test suite:
+Git ignores the local JUnit report because it includes machine-specific details.
+
+For a clean installation check, run `python tools/verify_clean_install.py` with Python 3.12, Git and package index access. It tests the current local commit in a temporary checkout. Uncommitted changes are excluded. See [local launch](docs/LOCAL_LAUNCH.md#clean-installation) for details.
+
+To test the current working directory and generate the report, run
 
 ```powershell
 python -m pytest -v --junitxml=reports/test_results.xml
@@ -305,8 +309,7 @@ This mapping is an application rule, not a calibrated ML probability.
 curl.exe -X POST -H "Content-Type: application/x-ndjson" --data-binary "@examples/suricata_eve_demo.jsonl" http://127.0.0.1:8000/events/ingest
 ```
 
-Only use this local prototype on the loopback interface: user authentication,
-role permissions, retention and network deployment controls have not been built.
+Keep both services on loopback. The prototype lacks authentication, role permissions and network deployment controls. The 500-summary limit applies only to saved drift history.
 
 ## Reproducing earlier experiments
 
