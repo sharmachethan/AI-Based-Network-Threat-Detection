@@ -1,9 +1,24 @@
-# AI-Based Network Threat Detection and Analysis
+# Threat Desk · AI-Based Network Threat Detection and Analysis
 
-A machine-learning-based network traffic classification system that identifies network flows as **benign** or **attack** using the CIC-IDS2017 dataset. The project includes a trained Logistic Regression baseline, a FastAPI prediction service, a Streamlit dashboard, prediction persistence with SQLite, and model evaluation reports.
+Threat Desk is a local analyst workstation for CIC-IDS2017 network flows. A logistic regression pipeline classifies each flow. Analysts can review predictions and recorded Suricata alerts, investigate incidents and compare batches with the training distribution.
+
+[Setup](#setup) · [Drift monitor](#offline-ml-drift-monitoring) · [Evaluation results](docs/EVALUATION_RESULTS.md) · [Capture-day limitations](docs/GENERALIZATION_AND_FINAL_SCOPE.md) · [Demo guide](docs/DEMO_AND_HANDOVER.md)
+
+**Scope.** This academic prototype works with extracted features and recorded events. It has no live packet capture or authenticated remote access. Run both services on loopback.
+
+| Evidence | Result | Interpretation |
+|---|---|---|
+| Original random test, 566,149 flows | 93.67% attack recall, 73.08% precision | Related flows may cross the random split |
+| Internal recheck, 10,000 flows | 92.00% accuracy, 677 false alarms, 123 missed attacks | Previously scored during baseline validation |
+| Reserved drift evaluation, 10 batches | Largest feature PSI 0.032246 | Descriptive comparison with fixed training bins |
+| [GitHub Actions run 10](https://github.com/sharmachethan/AI-Based-Network-Threat-Detection/actions/runs/51540644292) | 123 tests passed on Python 3.12 | Software checks using synthetic fixtures |
+
+Capture-day results varied sharply. Review the [generalization study](docs/GENERALIZATION_AND_FINAL_SCOPE.md) before interpreting random-split scores as evidence for deployment.
 
 ## Features
 
+- Drift Monitor for CSV quality checks and per-feature distribution comparisons
+- Drift History for saved batch summaries, trend charts and paired run comparisons
 - Binary classification of network flows as benign or attack
 - Data validation and preprocessing
 - Logistic Regression pipeline with median imputation, feature scaling, and class weighting
@@ -41,8 +56,10 @@ NetworkThreatDetection/
 │   ├── api.py
 │   ├── dashboard.py
 │   ├── database.py
-│   ├── pages/
-│   │   └── 2_Model_Evaluation.py
+│   ├── drift_api.py
+│   ├── psi_monitor.py
+│   ├── reserved_evaluation.py
+│   ├── pages/         # Drift Monitor, Drift History and analyst views
 │   └── ...           # Data preparation and evaluation scripts
 ├── tests/
 ├── requirements.txt
@@ -50,28 +67,28 @@ NetworkThreatDetection/
 └── README.md
 ```
 
-## Prerequisites
-
-- Python 3.12
-- The project dataset and trained model artifacts
-- Windows, macOS, or Linux with a compatible Python environment
-
 ## Setup
 
-Create and activate a virtual environment:
+Run these PowerShell commands from the repository root with Python 3.12 installed. The test suite uses a disposable synthetic model, so a clean checkout can run tests without private artifacts.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```powershell
 python -m pip install -r requirements.txt
+python -m pip check
+python -m pytest -q
 ```
 
-The dataset and trained model are not included in the dependency file. Make sure the required local data and model artifacts are available before running the application.
+### Local files by task
+
+| Task | Required local input |
+|---|---|
+| Prediction API and analyst console | Trusted fitted pipeline at `models/logistic_regression_baseline.joblib` |
+| Drift Monitor and API scoring | Frozen `reports/psi_reference_training_v1.json` with 78 features |
+| Saved drift history | Local API on port 8000 and writable `data/` for SQLite |
+| Reserved evaluation | Matching model, frozen reference and `data/training_sample.csv`. Original index arrays enable the additional overlap check |
+
+These inputs are kept locally. A clean checkout alone cannot reproduce the measured model results. Only load a trusted model. Keep the original frozen files for the [reserved evaluation](docs/RESERVED_EVALUATION.md).
 
 ## Run the Application
 
@@ -87,15 +104,16 @@ API documentation:
 - Health check: http://127.0.0.1:8000/health
 - Analyst console: http://127.0.0.1:8000/console/
 
-Start the Streamlit dashboard in a second terminal:
+Activate the same environment in a second terminal and start Streamlit.
 
 ```powershell
-python -m streamlit run src/dashboard.py
+.\.venv\Scripts\Activate.ps1
+python -m streamlit run src/dashboard.py --server.address 127.0.0.1
 ```
 
-Open the local URL printed by Streamlit, normally http://localhost:8501.
+Open the local URL printed by Streamlit, normally http://127.0.0.1:8501.
 
-The dashboard includes a separate **Model Evaluation** page.
+Open **Model Evaluation** for classification evidence or **Drift Monitor** for batch comparisons. **Drift History** reads saved summaries from FastAPI.
 
 The **Analyst console** is a separate responsive browser interface served by
 FastAPI at `/console/`. It displays the most recent 200 predictions, recorded
@@ -176,6 +194,9 @@ running a new held-out-day experiment.
 |---|---|
 | `GET /` | API information |
 | `GET /health` | Service health |
+| `POST /drift/score` | Preview a raw UTF-8 CSV with Content-Type `text/csv` |
+| `POST /drift/score?save=true` | Score and retain the aggregate summary |
+| `GET /drift/history?limit=10` | Read recent summaries, newest first. Limit 1–100 |
 | `POST /predict` | Classify a network flow |
 | `GET /predictions` | Retrieve stored prediction records |
 | `POST /predict/batch` | Analyze up to 1,000 feature rows from a raw UTF-8 CSV |
@@ -276,17 +297,9 @@ curl.exe -X POST -H "Content-Type: application/x-ndjson" --data-binary "@example
 Only use this local prototype on the loopback interface: user authentication,
 role permissions, retention and network deployment controls have not been built.
 
-## Next validation milestones
+## Reproducing earlier experiments
 
-- Run the second-model comparison below on the original local dataset and inspect
-  its false-positive and missed-attack trade-off.
-- Rebuild evaluation using capture-aware partitions after reliable source-file
-  provenance is available. The current comparison remains a random-split study.
-- Measure false-positive reduction, latency, memory usage and batch throughput on
-  the actual development machine. Do not treat a synthetic test model as an
-  evaluated detector.
-- Add a validated recorded-event adapter and a dedicated evidence table before
-  claiming native security log integration.
+The following commands describe earlier studies. Read the [saved results and limitations](docs/GENERALIZATION_AND_FINAL_SCOPE.md) first. Keep original inputs and outputs intact. Repeating a study on the same records does not produce independent evidence.
 
 ### Compare the baseline with a tree model
 
@@ -378,45 +391,20 @@ validation and Friday test captures retain their original class frequencies.
 This experiment checks whether a sparse attack training sample contributed to
 the earlier failure; it cannot make unseen attack families appear in training.
 
+## Offline ML Drift Monitoring
+
+The Population Stability Index (PSI) measures changes in individual feature distributions. A classifier uses a probability cutoff of 0.60. Drift scoring uses a smoothing pseudocount of 0.5 and has no operational alert cutoff.
+
+1. Open **Drift Monitor** and compare **Synthetic baseline** with **Synthetic shift**. These examples illustrate changes in individual histograms.
+2. For extracted flows, download the CSV header and supply only the 78 feature columns. The limit is 10 MiB and 10,000 rows. Inspect missing values separately from PSI.
+3. Open **Drift History → Illustration** for a comparison without database writes. Under **Saved runs**, explicitly save a CSV summary to persist it. The API retains up to 500 summaries. The page groups the latest 100 by reference, smoothing, flow count and number of scored features.
+
+The fixed reference uses 80,000 fit rows. Exploratory experiments used 10,000 calibration rows. The remaining 10,000 were reserved for drift. Each reserved batch scored 70 features using PSI and eight constant features using novelty rates.
+
+![Internal validation confusion matrix, ROC and precision-recall curves, and maximum PSI in ten random batches](docs/figures/reserved-evaluation.png)
+
+[Results and benchmarks](docs/EVALUATION_RESULTS.md) · [Calibration methodology](docs/THREAT_DESK_STAGE3_PSI.md) · [Paired shifts](docs/PAIRED_SHIFTS.md) · [Reserved protocol](docs/RESERVED_EVALUATION.md)
+
 ## Disclaimer
 
 This is a machine-learning research and demonstration project. It does not replace a production intrusion detection system, network monitoring controls, or security analyst review.
-
-## Offline ML Drift Monitoring
-
-Threat Desk includes an offline feature-distribution monitoring module
-using Population Stability Index (PSI).
-
-### Capabilities
-
-- Fixed-reference PSI monitoring across 78 network-flow features.
-- Training-only reference reconstruction and statistical validation.
-- Feature-specific quantile and zero-heavy binning strategies.
-- Novel-value monitoring for constant features.
-- Missing-value and out-of-range diagnostics.
-- Controlled distribution-shift experiments.
-- Reproducible batch-size and smoothing sensitivity analysis.
-- Automated regression tests and visualization utilities.
-
-### Experimental results
-
-| Metric | Result |
-|---|---:|
-| Reference training observations | 80,000 |
-| Calibration observations | 10,000 |
-| Reserved evaluation observations | 10,000 |
-| PSI-scored features | 70 |
-| Constant features monitored separately | 8 |
-| Passing project tests | 87 |
-
-At smoothing 0.5, increasing the monitoring batch size from
-1,000 to 5,000 observations reduced mean baseline PSI by
-approximately 83.8% in the exploratory calibration experiment.
-
-The monitoring implementation remains offline. Production alert
-thresholds and independent operational validation are pending.
-
-### Documentation
-
-[Technical methodology, experimental results and reproduction instructions](docs/THREAT_DESK_STAGE3_PSI.md)
-

@@ -40,3 +40,21 @@ models/*.pkl
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local observations, split indices and SQLite sidecars
+/data/**
+!/data/.gitkeep
+!/data/README.md
+
+# Generated references, local runs and backup copies
+/reports/*backup*/
+/reports/*.bak
+/reports/local_benchmark.json
+/reports/obsolete_friday_wednesday_threshold_grid.json
+/reports/prior_float32_report.json
+/reports/psi_reference_training_v*.json
+/reports/reference_profile_training_v*.json
+/reports/stage3_psi_v*/
+/reports/stage3_paired_v*/
+/reports/reserved_evaluation_v*/
+/reports/test_results.xml
